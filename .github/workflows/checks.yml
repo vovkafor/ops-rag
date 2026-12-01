@@ -26,10 +26,12 @@ jobs:
       - run: docker build --target offline -t ops-rag-offline .
       - run: |
           docker run -d --name ops-rag -p 127.0.0.1:8080:8080 ops-rag-offline
-          curl --retry 10 --retry-connrefused --fail http://127.0.0.1:8080/api/config
+          curl --retry 10 --retry-all-errors --retry-max-time 25 --max-time 3 --fail --silent --show-error http://127.0.0.1:8080/api/config
           curl --fail -H 'Content-Type: application/json' http://127.0.0.1:8080/api/ask \
             -d '{"question":"How do I handle provider HTTP 429?","as_of":"2026-03-01","mode":"bm25"}' \
             | python -c 'import json,sys; assert json.load(sys.stdin)["runs"]["bm25"]["evidence"]["version"] == "2026-01-01"'
+      - if: failure()
+        run: docker logs ops-rag || true
   neural:
     if: ${{ inputs.neural == true }}
     runs-on: ubuntu-latest
