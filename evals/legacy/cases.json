@@ -1,0 +1,12 @@
+[
+  ["workers keep running the same event twice", "duplicate-jobs"],
+  ["the backlog is growing but jobs are not duplicated", "queue-lag"],
+  ["the provider says too many requests", "api-quota"],
+  ["our endpoint security certificate expires tomorrow", "cert-expiry"],
+  ["redis is dropping keys because it ran out of memory", "cache-eviction"],
+  ["requests to redis time out after a new release", "cache-timeout"],
+  ["postgres clients wait while open transactions hold connections", "db-pool"],
+  ["service hostnames fail to resolve", "service-dns"],
+  ["the response from the model is not valid JSON", "invalid-schema"],
+  ["logs filled the volume and workers cannot write", "disk-full"]
+]

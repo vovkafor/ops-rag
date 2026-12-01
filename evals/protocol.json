@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "top_k": 5,
+  "thresholds": {
+    "recall_at_5": 0.90,
+    "mrr_at_5": 0.75,
+    "citation_integrity": 1.0,
+    "answer_accuracy": 0.82,
+    "unsupported_abstention": 0.66,
+    "wrong_version_count": 0
+  },
+  "acceptance_mode": "rerank"
+}

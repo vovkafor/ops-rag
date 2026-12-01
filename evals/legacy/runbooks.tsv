@@ -1,0 +1,10 @@
+cache-eviction	Redis evicted_keys is rising near maxmemory. Inspect key size, TTL distribution, and eviction policy before expanding capacity.
+cache-timeout	Redis command latency spiked after a deployment. Inspect slowlog and compare connection pool timeouts with runtime load.
+duplicate-jobs	Repeated delivery of the same queue job should use a stable idempotency key and record completed work before acknowledgement.
+queue-lag	If pending background jobs accumulate, compare producer and consumer rates and inspect the oldest unprocessed job before scaling workers.
+cert-expiry	Renew the TLS certificate, reload the ingress, and verify certificate expiry from outside the cluster.
+service-dns	For intermittent name resolution failures, inspect resolver timeout rates and DNS cache configuration before retrying upstream calls.
+db-pool	Postgres pool exhaustion can occur when long transactions hold connections. Check transaction age and pool wait time.
+api-quota	If the upstream provider returns HTTP 429, honor Retry-After and reduce request concurrency.
+disk-full	A full volume can stop workers from writing. Find directories responsible for disk growth and rotate existing logs safely.
+invalid-schema	When a model returns malformed structured output, reject the response, retain the input for review, and retry within a fixed budget.

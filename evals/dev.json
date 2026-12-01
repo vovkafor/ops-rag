@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dev-01",
+    "group": "exact",
+    "question": "What does EXPORT_FS_FULL mean I should do to new exports?",
+    "as_of": null,
+    "relevant": [
+      "workers@2026-01-01#disk"
+    ]
+  },
+  {
+    "id": "dev-02",
+    "group": "exact",
+    "question": "Approaching maxmemory and evicted_keys is climbing. What should we inspect first?",
+    "as_of": null,
+    "relevant": [
+      "cache@2026-01-01#eviction"
+    ]
+  },
+  {
+    "id": "dev-03",
+    "group": "paraphrase",
+    "question": "The identity app stopped accepting logins right after we replaced the signing key. What should I compare?",
+    "as_of": null,
+    "relevant": [
+      "identity@2026-01-01#sso"
+    ]
+  },
+  {
+    "id": "dev-04",
+    "group": "paraphrase",
+    "question": "Our inventory input missed the publication deadline. What should readers see?",
+    "as_of": null,
+    "relevant": [
+      "reports@2026-01-01#late"
+    ]
+  },
+  {
+    "id": "dev-05",
+    "group": "paraphrase",
+    "question": "Why shouldn't I dial up tracing if downstream spans are missing, and what do I fix?",
+    "as_of": null,
+    "relevant": [
+      "observability@2026-01-01#trace"
+    ]
+  },
+  {
+    "id": "dev-06",
+    "group": "paraphrase",
+    "question": "A card charge may have gone through even though the call hung. How can I avoid charging it twice?",
+    "as_of": null,
+    "relevant": [
+      "payments@2026-06-01#timeout"
+    ]
+  },
+  {
+    "id": "dev-07",
+    "group": "version",
+    "question": "At what lag do we divert order-status reads to the primary?",
+    "as_of": "2026-04-20",
+    "relevant": [
+      "database@2026-01-01#replica"
+    ]
+  },
+  {
+    "id": "dev-08",
+    "group": "version",
+    "question": "How many checkout workers may I add when the queue stays behind?",
+    "as_of": "2026-08-20",
+    "relevant": [
+      "checkout@2026-06-01#backlog"
+    ]
+  },
+  {
+    "id": "dev-09",
+    "group": "near-miss",
+    "question": "Which teammate must approve a checkout worker scale-up?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "dev-10",
+    "group": "near-miss",
+    "question": "What is the maximum lifetime of a dead-letter event before it is purged?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "dev-11",
+    "group": "out-of-scope",
+    "question": "How can I add a new vacation calendar?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "dev-12",
+    "group": "version",
+    "question": "What is the billing connector concurrency on HTTP 429?",
+    "as_of": "2025-12-01",
+    "relevant": []
+  }
+]

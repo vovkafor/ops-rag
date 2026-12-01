@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ops RAG · Benchmark</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-view="benchmark">
+  <aside class="rail">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">⊞</span><span>Ops RAG<small>RUNBOOK INTELLIGENCE</small></span></a>
+    <nav aria-label="Workspace">
+      <span class="rail-label">Workspace</span>
+      <a class="nav-item" href="/"><span aria-hidden="true">⌕</span> Investigation desk</a>
+      <a class="nav-item active" aria-current="page" href="/benchmark.html"><span aria-hidden="true">▤</span> Benchmark</a>
+    </nav>
+    <div class="rail-foot"><span class="dot"></span><div>Synthetic corpus<small>Local inference</small></div></div>
+  </aside>
+  <main class="workspace">
+    <header class="top"><span>Workspace <span class="slash">/</span> Benchmark</span><a href="/api/benchmark">Raw JSON ↗</a></header>
+    <div class="content">
+      <div class="title"><p class="eyebrow">Evaluation</p><h1>Retrieval benchmark</h1><p>Four retrieval modes, one corpus and the same reader for every query.</p></div>
+      <div id="report" aria-live="polite"><p class="empty">Loading recorded holdout…</p></div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Investigate incidents with versioned runbooks and traceable evidence.">
+  <title>Ops RAG · Investigation desk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-view="desk">
+  <aside class="rail">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">⊞</span><span>Ops RAG<small>RUNBOOK INTELLIGENCE</small></span></a>
+    <nav aria-label="Workspace">
+      <span class="rail-label">Workspace</span>
+      <a class="nav-item active" aria-current="page" href="/"><span aria-hidden="true">⌕</span> Investigation desk</a>
+      <a class="nav-item" href="/benchmark.html"><span aria-hidden="true">▤</span> Benchmark</a>
+    </nav>
+    <div class="rail-foot"><span class="dot"></span><div>Synthetic corpus<small>Local inference</small></div></div>
+  </aside>
+  <main class="workspace">
+    <header class="top"><span>Workspace <span class="slash">/</span> Investigation desk</span><span class="runtime" id="runtime">Connecting…</span></header>
+    <div class="content">
+      <div class="title"><p class="eyebrow">Incident response</p><h1>Investigation desk</h1><p>Ask the runbooks. Trace every answer to the selected runbook version.</p></div>
+      <div class="layout">
+        <div class="primary">
+          <form class="panel query" id="query-form">
+            <label for="question">Incident question</label>
+            <textarea id="question" required maxlength="400" rows="2" placeholder="What happened, and what do you need to verify?"></textarea>
+            <div class="controls">
+              <label>Runbooks as of <input id="as-of" type="date" title="Leave blank to use latest versions"></label>
+              <label>Retrieval <select id="mode"><option value="bm25">BM25</option></select></label>
+              <button class="run" id="run" type="submit">Run search <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <section class="panel output" aria-labelledby="answer-title">
+            <div class="panel-head"><h2 id="answer-title">Answer &amp; evidence</h2><span id="answer-status" class="pill">Ready</span></div>
+            <div id="run-tabs" class="tabs" aria-label="Retrieval results"></div>
+            <div id="answer" aria-live="polite"><p class="empty">Run a question or pick an example to inspect the evidence.</p></div>
+          </section>
+        </div>
+        <div class="secondary">
+          <section class="panel examples">
+            <div class="panel-head"><h2>Example questions</h2></div>
+            <button type="button" data-example="current"><span><strong>Checkout backlog</strong><small>Current worker policy</small></span><span aria-hidden="true">↗</span></button>
+            <button type="button" data-example="historic"><span><strong>Historical policy</strong><small>Same question, March 2026</small></span><span aria-hidden="true">↗</span></button>
+            <button type="button" data-example="missing"><span><strong>Missing evidence</strong><small>A detail absent from the runbooks</small></span><span aria-hidden="true">↗</span></button>
+          </section>
+          <section class="panel candidates">
+            <div class="panel-head"><h2>Ranked passages</h2><span class="pill" id="ranking-count">0</span></div>
+            <div id="ranking"><p class="empty">Results appear in search order.</p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

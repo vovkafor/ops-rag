@@ -1,0 +1,5785 @@
+{
+  "split": "holdout",
+  "case_count": 53,
+  "answerable": 44,
+  "documents": 14,
+  "versions": 18,
+  "indexed_passages": 54,
+  "reader": "local LLM · ops-local",
+  "llm_build": "Qwen2.5-VL-7B-Instruct-abliterated Q4_K_M (text only); LM Studio llama.cpp 2.73.0 / Apple Metal",
+  "runtime": {
+    "python": "3.12.16",
+    "system": "macOS-27.2-arm64-arm-64bit",
+    "model_device": "CPU"
+  },
+  "configuration": {
+    "k": 5,
+    "candidate_depth": 12,
+    "rrf_constant": 60,
+    "gate_logit": 0.0,
+    "models": {
+      "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "cross-encoder/ms-marco-MiniLM-L6-v2": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    },
+    "packages": {
+      "numpy": "1.26.4",
+      "torch": "2.6.0",
+      "transformers": "4.49.0",
+      "sentence-transformers": "3.4.1",
+      "huggingface-hub": "0.36.2"
+    }
+  },
+  "corpus_sha256": "410c2e14e8565bb3b279cc2240989f72debb680f29a63c6b6d298f308bf78554",
+  "cases_sha256": "e31fd0a984331972ecc0e77a3385945d18bce125a00e4090dc006d09148ccb78",
+  "protocol_sha256": "3a195d67e49fae4c00d7941efa1b3650b62bd4a1f0d3253d9f784bba61ede9d9",
+  "metrics": {
+    "bm25": {
+      "hit_at_1": 0.727273,
+      "recall_at_5": 0.954545,
+      "mrr_at_5": 0.820076,
+      "citation_integrity": 1.0,
+      "citation_precision": 1.0,
+      "answer_accuracy": 0.931818,
+      "unsupported_abstention": 1.0,
+      "wrong_version_count": 0,
+      "answered": 41,
+      "retrieval_p50_ms": 0.201,
+      "retrieval_p95_ms": 0.296,
+      "total_p50_ms": 805.708,
+      "total_p95_ms": 1064.21,
+      "input_tokens": 21895,
+      "output_tokens": 416,
+      "provider_fees_usd": 0
+    },
+    "dense": {
+      "hit_at_1": 0.886364,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.933712,
+      "citation_integrity": 1.0,
+      "citation_precision": 1.0,
+      "answer_accuracy": 0.954545,
+      "unsupported_abstention": 1.0,
+      "wrong_version_count": 0,
+      "answered": 42,
+      "retrieval_p50_ms": 3.964,
+      "retrieval_p95_ms": 5.723,
+      "total_p50_ms": 824.044,
+      "total_p95_ms": 1152.616,
+      "input_tokens": 21811,
+      "output_tokens": 417,
+      "provider_fees_usd": 0
+    },
+    "hybrid": {
+      "hit_at_1": 0.840909,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.904167,
+      "citation_integrity": 1.0,
+      "citation_precision": 1.0,
+      "answer_accuracy": 0.977273,
+      "unsupported_abstention": 1.0,
+      "wrong_version_count": 0,
+      "answered": 43,
+      "retrieval_p50_ms": 3.668,
+      "retrieval_p95_ms": 6.631,
+      "total_p50_ms": 808.579,
+      "total_p95_ms": 1171.862,
+      "input_tokens": 21849,
+      "output_tokens": 411,
+      "provider_fees_usd": 0
+    },
+    "rerank": {
+      "hit_at_1": 0.931818,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.965909,
+      "citation_integrity": 1.0,
+      "citation_precision": 0.976744,
+      "answer_accuracy": 0.954545,
+      "unsupported_abstention": 0.888889,
+      "wrong_version_count": 0,
+      "answered": 43,
+      "retrieval_p50_ms": 80.048,
+      "retrieval_p95_ms": 161.196,
+      "total_p50_ms": 842.711,
+      "total_p95_ms": 1220.583,
+      "input_tokens": 21792,
+      "output_tokens": 411,
+      "provider_fees_usd": 0
+    }
+  },
+  "by_group": {
+    "bm25": {
+      "contrast": {
+        "hit_at_1": 0.6,
+        "recall_at_5": 0.8,
+        "mrr_at_5": 0.675,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 0.8,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 8,
+        "retrieval_p50_ms": 0.198,
+        "retrieval_p95_ms": 0.668,
+        "total_p50_ms": 780.302,
+        "total_p95_ms": 1014.317,
+        "input_tokens": 4191,
+        "output_tokens": 75,
+        "provider_fees_usd": 0
+      },
+      "exact": {
+        "hit_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 12,
+        "retrieval_p50_ms": 0.192,
+        "retrieval_p95_ms": 0.288,
+        "total_p50_ms": 638.478,
+        "total_p95_ms": 1037.228,
+        "input_tokens": 5049,
+        "output_tokens": 84,
+        "provider_fees_usd": 0
+      },
+      "near-miss": {
+        "hit_at_1": null,
+        "recall_at_5": null,
+        "mrr_at_5": null,
+        "citation_integrity": null,
+        "citation_precision": null,
+        "answer_accuracy": null,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 0,
+        "retrieval_p50_ms": 0.166,
+        "retrieval_p95_ms": 0.296,
+        "total_p50_ms": 912.335,
+        "total_p95_ms": 1116.813,
+        "input_tokens": 2526,
+        "output_tokens": 78,
+        "provider_fees_usd": 0
+      },
+      "out-of-scope": {
+        "hit_at_1": null,
+        "recall_at_5": null,
+        "mrr_at_5": null,
+        "citation_integrity": null,
+        "citation_precision": null,
+        "answer_accuracy": null,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 0,
+        "retrieval_p50_ms": 0.14,
+        "retrieval_p95_ms": 0.159,
+        "total_p50_ms": 1047.676,
+        "total_p95_ms": 1200.662,
+        "input_tokens": 833,
+        "output_tokens": 26,
+        "provider_fees_usd": 0
+      },
+      "paraphrase": {
+        "hit_at_1": 0.5,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.708333,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 0.9375,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 15,
+        "retrieval_p50_ms": 0.207,
+        "retrieval_p95_ms": 0.335,
+        "total_p50_ms": 915.615,
+        "total_p95_ms": 1032.384,
+        "input_tokens": 6736,
+        "output_tokens": 111,
+        "provider_fees_usd": 0
+      },
+      "version": {
+        "hit_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 6,
+        "retrieval_p50_ms": 0.19,
+        "retrieval_p95_ms": 0.228,
+        "total_p50_ms": 794.607,
+        "total_p95_ms": 1064.21,
+        "input_tokens": 2560,
+        "output_tokens": 42,
+        "provider_fees_usd": 0
+      }
+    },
+    "dense": {
+      "contrast": {
+        "hit_at_1": 0.8,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.875,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 0.9,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 9,
+        "retrieval_p50_ms": 3.206,
+        "retrieval_p95_ms": 7.375,
+        "total_p50_ms": 806.947,
+        "total_p95_ms": 1051.647,
+        "input_tokens": 4181,
+        "output_tokens": 69,
+        "provider_fees_usd": 0
+      },
+      "exact": {
+        "hit_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 12,
+        "retrieval_p50_ms": 3.726,
+        "retrieval_p95_ms": 5.741,
+        "total_p50_ms": 802.906,
+        "total_p95_ms": 1192.205,
+        "input_tokens": 5081,
+        "output_tokens": 84,
+        "provider_fees_usd": 0
+      },
+      "near-miss": {
+        "hit_at_1": null,
+        "recall_at_5": null,
+        "mrr_at_5": null,
+        "citation_integrity": null,
+        "citation_precision": null,
+        "answer_accuracy": null,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 0,
+        "retrieval_p50_ms": 3.366,
+        "retrieval_p95_ms": 5.078,
+        "total_p50_ms": 980.124,
+        "total_p95_ms": 1234.732,
+        "input_tokens": 2528,
+        "output_tokens": 78,
+        "provider_fees_usd": 0
+      },
+      "out-of-scope": {
+        "hit_at_1": null,
+        "recall_at_5": null,
+        "mrr_at_5": null,
+        "citation_integrity": null,
+        "citation_precision": null,
+        "answer_accuracy": null,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 0,
+        "retrieval_p50_ms": 4.048,
+        "retrieval_p95_ms": 4.682,
+        "total_p50_ms": 1056.859,
+        "total_p95_ms": 1091.237,
+        "input_tokens": 820,
+        "output_tokens": 26,
+        "provider_fees_usd": 0
+      },
+      "paraphrase": {
+        "hit_at_1": 0.8125,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.895833,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 0.9375,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 15,
+        "retrieval_p50_ms": 4.029,
+        "retrieval_p95_ms": 5.723,
+        "total_p50_ms": 883.012,
+        "total_p95_ms": 1152.616,
+        "input_tokens": 6656,
+        "output_tokens": 111,
+        "provider_fees_usd": 0
+      },
+      "version": {
+        "hit_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 6,
+        "retrieval_p50_ms": 3.964,
+        "retrieval_p95_ms": 4.753,
+        "total_p50_ms": 804.294,
+        "total_p95_ms": 1118.85,
+        "input_tokens": 2545,
+        "output_tokens": 49,
+        "provider_fees_usd": 0
+      }
+    },
+    "hybrid": {
+      "contrast": {
+        "hit_at_1": 0.7,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.795,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 0.9,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 9,
+        "retrieval_p50_ms": 3.945,
+        "retrieval_p95_ms": 5.961,
+        "total_p50_ms": 827.446,
+        "total_p95_ms": 1064.527,
+        "input_tokens": 4189,
+        "output_tokens": 69,
+        "provider_fees_usd": 0
+      },
+      "exact": {
+        "hit_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 12,
+        "retrieval_p50_ms": 3.542,
+        "retrieval_p95_ms": 8.731,
+        "total_p50_ms": 659.823,
+        "total_p95_ms": 1096.942,
+        "input_tokens": 5092,
+        "output_tokens": 84,
+        "provider_fees_usd": 0
+      },
+      "near-miss": {
+        "hit_at_1": null,
+        "recall_at_5": null,
+        "mrr_at_5": null,
+        "citation_integrity": null,
+        "citation_precision": null,
+        "answer_accuracy": null,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 0,
+        "retrieval_p50_ms": 3.899,
+        "retrieval_p95_ms": 5.227,
+        "total_p50_ms": 931.49,
+        "total_p95_ms": 1226.298,
+        "input_tokens": 2528,
+        "output_tokens": 78,
+        "provider_fees_usd": 0
+      },
+      "out-of-scope": {
+        "hit_at_1": null,
+        "recall_at_5": null,
+        "mrr_at_5": null,
+        "citation_integrity": null,
+        "citation_precision": null,
+        "answer_accuracy": null,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 0,
+        "retrieval_p50_ms": 3.228,
+        "retrieval_p95_ms": 3.409,
+        "total_p50_ms": 1054.133,
+        "total_p95_ms": 1071.906,
+        "input_tokens": 823,
+        "output_tokens": 26,
+        "provider_fees_usd": 0
+      },
+      "paraphrase": {
+        "hit_at_1": 0.75,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.864583,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 16,
+        "retrieval_p50_ms": 3.476,
+        "retrieval_p95_ms": 26.902,
+        "total_p50_ms": 808.579,
+        "total_p95_ms": 1054.125,
+        "input_tokens": 6672,
+        "output_tokens": 112,
+        "provider_fees_usd": 0
+      },
+      "version": {
+        "hit_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 6,
+        "retrieval_p50_ms": 3.845,
+        "retrieval_p95_ms": 6.631,
+        "total_p50_ms": 649.136,
+        "total_p95_ms": 1055.605,
+        "input_tokens": 2545,
+        "output_tokens": 42,
+        "provider_fees_usd": 0
+      }
+    },
+    "rerank": {
+      "contrast": {
+        "hit_at_1": 0.8,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.9,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 0.9,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 9,
+        "retrieval_p50_ms": 93.076,
+        "retrieval_p95_ms": 279.271,
+        "total_p50_ms": 832.507,
+        "total_p95_ms": 1270.251,
+        "input_tokens": 4199,
+        "output_tokens": 69,
+        "provider_fees_usd": 0
+      },
+      "exact": {
+        "hit_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 12,
+        "retrieval_p50_ms": 78.79,
+        "retrieval_p95_ms": 95.521,
+        "total_p50_ms": 754.268,
+        "total_p95_ms": 1169.636,
+        "input_tokens": 5066,
+        "output_tokens": 84,
+        "provider_fees_usd": 0
+      },
+      "near-miss": {
+        "hit_at_1": null,
+        "recall_at_5": null,
+        "mrr_at_5": null,
+        "citation_integrity": 1.0,
+        "citation_precision": 0.0,
+        "answer_accuracy": null,
+        "unsupported_abstention": 0.833333,
+        "wrong_version_count": 0,
+        "answered": 1,
+        "retrieval_p50_ms": 82.209,
+        "retrieval_p95_ms": 119.183,
+        "total_p50_ms": 1026.028,
+        "total_p95_ms": 1220.583,
+        "input_tokens": 2511,
+        "output_tokens": 79,
+        "provider_fees_usd": 0
+      },
+      "out-of-scope": {
+        "hit_at_1": null,
+        "recall_at_5": null,
+        "mrr_at_5": null,
+        "citation_integrity": null,
+        "citation_precision": null,
+        "answer_accuracy": null,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 0,
+        "retrieval_p50_ms": 89.941,
+        "retrieval_p95_ms": 161.196,
+        "total_p50_ms": 1119.43,
+        "total_p95_ms": 1219.256,
+        "input_tokens": 824,
+        "output_tokens": 26,
+        "provider_fees_usd": 0
+      },
+      "paraphrase": {
+        "hit_at_1": 0.9375,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.96875,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 1.0,
+        "unsupported_abstention": null,
+        "wrong_version_count": 0,
+        "answered": 16,
+        "retrieval_p50_ms": 75.583,
+        "retrieval_p95_ms": 207.268,
+        "total_p50_ms": 831.662,
+        "total_p95_ms": 1277.116,
+        "input_tokens": 6659,
+        "output_tokens": 112,
+        "provider_fees_usd": 0
+      },
+      "version": {
+        "hit_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "citation_integrity": 1.0,
+        "citation_precision": 1.0,
+        "answer_accuracy": 0.833333,
+        "unsupported_abstention": 1.0,
+        "wrong_version_count": 0,
+        "answered": 5,
+        "retrieval_p50_ms": 80.016,
+        "retrieval_p95_ms": 98.854,
+        "total_p50_ms": 639.572,
+        "total_p95_ms": 1046.863,
+        "input_tokens": 2533,
+        "output_tokens": 41,
+        "provider_fees_usd": 0
+      }
+    }
+  },
+  "acceptance": {
+    "mode": "rerank",
+    "thresholds": {
+      "recall_at_5": 0.9,
+      "mrr_at_5": 0.75,
+      "citation_integrity": 1.0,
+      "answer_accuracy": 0.82,
+      "unsupported_abstention": 0.66,
+      "wrong_version_count": 0
+    },
+    "checks": {
+      "recall_at_5": true,
+      "mrr_at_5": true,
+      "citation_integrity": true,
+      "answer_accuracy": true,
+      "unsupported_abstention": true,
+      "wrong_version_count": true
+    },
+    "passed": true
+  },
+  "outcomes": {
+    "bm25": [
+      {
+        "case": {
+          "id": "holdout-01",
+          "group": "exact",
+          "question": "Checkout completion ledger already contains this checkout ID. Should we replay the payment on redelivery?",
+          "as_of": null,
+          "relevant": [
+            "checkout@2026-06-01#duplicates"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#duplicates",
+          "workers@2026-01-01#lease",
+          "payments@2026-06-01#webhook",
+          "payments@2026-06-01#rate-limit",
+          "payments@2026-06-01#timeout"
+        ],
+        "chosen": "checkout@2026-06-01#duplicates",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.195500033441931,
+        "total_ms": 936.7516660713591,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-02",
+          "group": "contrast",
+          "question": "The dead-letter failure is fixed. How should I verify redrive before releasing all messages?",
+          "as_of": null,
+          "relevant": [
+            "checkout@2026-06-01#dead-letter"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#dead-letter",
+          "ingress@2026-01-01#tls",
+          "database@2026-06-01#pool",
+          "billing@2026-01-01#feed",
+          "storage@2026-01-01#uploads"
+        ],
+        "chosen": "checkout@2026-06-01#dead-letter",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.19650004105642438,
+        "total_ms": 780.3017500555143,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-03",
+          "group": "version",
+          "question": "Oldest checkout message has been 110 seconds old for five minutes. What does the September procedure say?",
+          "as_of": "2026-09-08",
+          "relevant": [
+            "checkout@2026-06-01#backlog"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#backlog",
+          "checkout@2026-06-01#dead-letter",
+          "database@2026-06-01#replica",
+          "identity@2026-01-01#scim",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": "checkout@2026-06-01#backlog",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.21258305059745908,
+        "total_ms": 476.56708309659734,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-04",
+          "group": "version",
+          "question": "On March 3, what wait threshold and replica count applied to the checkout backlog?",
+          "as_of": "2026-03-03",
+          "relevant": [
+            "checkout@2026-01-01#backlog"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-01-01#backlog",
+          "database@2026-01-01#pool",
+          "database@2026-01-01#replica",
+          "search@2026-01-01#slow",
+          "ingress@2026-01-01#errors"
+        ],
+        "chosen": "checkout@2026-01-01#backlog",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.18987501971423626,
+        "total_ms": 794.6068330202252,
+        "input_tokens": 429,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-05",
+          "group": "version",
+          "question": "Billing upstream responds HTTP 429. What concurrency limit is active as of November 2?",
+          "as_of": "2026-11-02",
+          "relevant": [
+            "payments@2026-06-01#rate-limit"
+          ]
+        },
+        "rankings": [
+          "payments@2026-06-01#rate-limit",
+          "storage@2026-01-01#uploads",
+          "billing@2026-01-01#drift",
+          "billing@2026-01-01#feed",
+          "ingress@2026-01-01#errors"
+        ],
+        "chosen": "payments@2026-06-01#rate-limit",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.17212500097230077,
+        "total_ms": 1026.246124994941,
+        "input_tokens": 442,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-06",
+          "group": "version",
+          "question": "What parallelism did the billing incident guide prescribe for throttling back in February?",
+          "as_of": "2026-02-12",
+          "relevant": [
+            "payments@2026-01-01#rate-limit"
+          ]
+        },
+        "rankings": [
+          "payments@2026-01-01#rate-limit",
+          "ingress@2026-01-01#errors",
+          "ingress@2026-01-01#tls",
+          "observability@2026-01-01#alerts",
+          "billing@2026-01-01#schedule"
+        ],
+        "chosen": "payments@2026-01-01#rate-limit",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.22770900977775455,
+        "total_ms": 796.1650840006769,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-07",
+          "group": "contrast",
+          "question": "A charge was submitted and the client never got a response. When is another attempt allowed?",
+          "as_of": null,
+          "relevant": [
+            "payments@2026-06-01#timeout"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#alerts",
+          "checkout@2026-06-01#duplicates",
+          "workers@2026-01-01#lease",
+          "storage@2026-01-01#uploads",
+          "storage@2026-01-01#replication"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.19895797595381737,
+        "total_ms": 1014.3171249656007,
+        "input_tokens": 418,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-08",
+          "group": "paraphrase",
+          "question": "The payment partner says it sent confirmations but we didn't see them. Which deliveries can we play back?",
+          "as_of": null,
+          "relevant": [
+            "payments@2026-06-01#webhook"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#push",
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#webhook",
+          "checkout@2026-06-01#duplicates",
+          "ingress@2026-01-01#errors"
+        ],
+        "chosen": "payments@2026-06-01#webhook",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.2210830571129918,
+        "total_ms": 939.2000830266625,
+        "input_tokens": 427,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-09",
+          "group": "exact",
+          "question": "Every Postgres connection is taken. May I kill the holder of a long transaction myself?",
+          "as_of": null,
+          "relevant": [
+            "database@2026-06-01#pool"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#migration",
+          "cache@2026-01-01#latency",
+          "billing@2026-01-01#drift",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": "database@2026-06-01#pool",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.19225000869482756,
+        "total_ms": 1037.2277079732157,
+        "input_tokens": 432,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-10",
+          "group": "version",
+          "question": "On June 1, what database delay first calls for moving order status traffic?",
+          "as_of": "2026-06-01",
+          "relevant": [
+            "database@2026-06-01#replica"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#replica",
+          "database@2026-06-01#pool",
+          "storage@2026-01-01#replication",
+          "deploy@2026-06-01#canary",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "database@2026-06-01#replica",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.1759580336511135,
+        "total_ms": 635.170083027333,
+        "input_tokens": 415,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-11",
+          "group": "contrast",
+          "question": "Database volume reads 85%. Which two things should I inspect before increasing space?",
+          "as_of": null,
+          "relevant": [
+            "database@2026-06-01#storage"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#storage",
+          "database@2026-06-01#replica",
+          "database@2026-06-01#pool",
+          "ingress@2026-01-01#dns",
+          "checkout@2026-06-01#backlog"
+        ],
+        "chosen": "database@2026-06-01#storage",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.17300003673881292,
+        "total_ms": 626.736291043926,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-12",
+          "group": "exact",
+          "question": "Which flag should I disable when the biggest Redis keys are expanded session objects?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#eviction"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "observability@2026-01-01#alerts",
+          "database@2026-06-01#pool",
+          "notifications@2026-01-01#sms"
+        ],
+        "chosen": "cache@2026-01-01#eviction",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.1914160093292594,
+        "total_ms": 622.0394160482101,
+        "input_tokens": 416,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-13",
+          "group": "exact",
+          "question": "Redis SLOWLOG after release: how do I distinguish execution latency from pool contention?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#latency"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#latency",
+          "deploy@2026-06-01#config",
+          "cache@2026-01-01#eviction",
+          "database@2026-06-01#pool",
+          "observability@2026-01-01#gap"
+        ],
+        "chosen": "cache@2026-01-01#latency",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.17616600962355733,
+        "total_ms": 1032.2735829977319,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-14",
+          "group": "paraphrase",
+          "question": "A customer edited their profile, yet reads still show the old value. How narrowly should I invalidate?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#stale"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#stale",
+          "search@2026-01-01#empty",
+          "search@2026-01-01#slow",
+          "reports@2026-01-01#totals",
+          "search@2026-01-01#reindex"
+        ],
+        "chosen": "cache@2026-01-01#stale",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.21429097978398204,
+        "total_ms": 462.2235830174759,
+        "input_tokens": 428,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-15",
+          "group": "paraphrase",
+          "question": "The website's edge cert was rotated. Where should I verify the new expiration date?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#tls"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#tls",
+          "billing@2026-01-01#feed",
+          "billing@2026-01-01#schedule",
+          "ingress@2026-01-01#dns",
+          "storage@2026-01-01#uploads"
+        ],
+        "chosen": "ingress@2026-01-01#tls",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.1866249949671328,
+        "total_ms": 623.4008330502547,
+        "input_tokens": 420,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-16",
+          "group": "exact",
+          "question": "After rollout, upstream connect failures and gateway 502s climb as ready endpoints disappear. Where should traffic go?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#errors"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#errors",
+          "deploy@2026-06-01#migration",
+          "deploy@2026-06-01#canary",
+          "deploy@2026-06-01#config",
+          "observability@2026-01-01#gap"
+        ],
+        "chosen": "ingress@2026-01-01#errors",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.21954200929030776,
+        "total_ms": 301.8730839830823,
+        "input_tokens": 435,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-17",
+          "group": "paraphrase",
+          "question": "Names resolve sporadically. Under what scope of impact does the network team need a page?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#dns"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#alerts",
+          "billing@2026-01-01#feed",
+          "ingress@2026-01-01#dns",
+          "billing@2026-01-01#drift",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": "ingress@2026-01-01#dns",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.29020902002230287,
+        "total_ms": 1032.3843749938533,
+        "input_tokens": 432,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-18",
+          "group": "paraphrase",
+          "question": "The catalog refresh failed halfway through. Is it safe to point customer reads at the replacement yet?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#reindex"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#reindex",
+          "storage@2026-01-01#restore",
+          "database@2026-06-01#replica",
+          "search@2026-01-01#slow",
+          "cache@2026-01-01#stale"
+        ],
+        "chosen": "search@2026-01-01#reindex",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.20529201719909906,
+        "total_ms": 620.4338339739479,
+        "input_tokens": 418,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-19",
+          "group": "contrast",
+          "question": "Our popular product keyword suddenly returns nothing. How can I isolate inventory filtering?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#empty"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#empty",
+          "notifications@2026-01-01#bounce",
+          "storage@2026-01-01#restore",
+          "reports@2026-01-01#late",
+          "search@2026-01-01#slow"
+        ],
+        "chosen": "search@2026-01-01#empty",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.17070799367502332,
+        "total_ms": 706.8235829938203,
+        "input_tokens": 407,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-20",
+          "group": "contrast",
+          "question": "One catalog partition is responsible for the slowness. Should we redistribute it while processors are saturated?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#slow"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#data",
+          "notifications@2026-01-01#sms",
+          "observability@2026-01-01#alerts",
+          "search@2026-01-01#slow",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": "search@2026-01-01#slow",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.20570901688188314,
+        "total_ms": 867.2498760279268,
+        "input_tokens": 416,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-21",
+          "group": "exact",
+          "question": "EXPORT_FS_FULL: which files are eligible for removal, and how many workers should resume?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#disk"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#lease",
+          "workers@2026-01-01#memory",
+          "database@2026-06-01#pool",
+          "notifications@2026-01-01#push"
+        ],
+        "chosen": "workers@2026-01-01#disk",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.19504199735820293,
+        "total_ms": 1023.6024169716984,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-22",
+          "group": "paraphrase",
+          "question": "Generating a large export keeps exhausting RAM. How do we limit the amount held at once?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#memory"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory",
+          "workers@2026-01-01#lease",
+          "payments@2026-06-01#rate-limit",
+          "cache@2026-01-01#eviction"
+        ],
+        "chosen": "workers@2026-01-01#memory",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.20695896819233894,
+        "total_ms": 624.7237509815022,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-23",
+          "group": "contrast",
+          "question": "A timed-out background export may have finished without acknowledgement. What proves we shouldn't put it back on the queue?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#lease"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory",
+          "checkout@2026-06-01#dead-letter",
+          "payments@2026-06-01#timeout",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.6678749923594296,
+        "total_ms": 534.8655420239083,
+        "input_tokens": 424,
+        "output_tokens": 6
+      },
+      {
+        "case": {
+          "id": "holdout-24",
+          "group": "paraphrase",
+          "question": "A customer's invoice is higher than our books. What should happen before the comparison continues?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#drift"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#feed",
+          "database@2026-06-01#pool",
+          "billing@2026-01-01#drift",
+          "checkout@2026-06-01#duplicates",
+          "reports@2026-01-01#data"
+        ],
+        "chosen": "billing@2026-01-01#drift",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.2073749783448875,
+        "total_ms": 947.681957972236,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-25",
+          "group": "paraphrase",
+          "question": "Yesterday's settlement batch never ran. What must pass before we start the actual make-up job?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#schedule"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#feed",
+          "billing@2026-01-01#schedule",
+          "database@2026-06-01#storage",
+          "workers@2026-01-01#lease",
+          "workers@2026-01-01#memory"
+        ],
+        "chosen": "billing@2026-01-01#schedule",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.20854204194620252,
+        "total_ms": 944.1135420347564,
+        "input_tokens": 420,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-26",
+          "group": "exact",
+          "question": "The daily bank feed hasn't arrived at 08:00 UTC. Can we mark the previous balances final?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#feed"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#feed",
+          "reports@2026-01-01#data",
+          "reports@2026-01-01#totals",
+          "storage@2026-01-01#restore",
+          "reports@2026-01-01#late"
+        ],
+        "chosen": "billing@2026-01-01#feed",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.22141699446365237,
+        "total_ms": 508.1269590300508,
+        "input_tokens": 419,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-27",
+          "group": "paraphrase",
+          "question": "One marketing send is generating lots of hard failures. Can we keep account confirmation emails going?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#bounce"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#drift",
+          "observability@2026-01-01#gap",
+          "notifications@2026-01-01#bounce",
+          "storage@2026-01-01#replication",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": "notifications@2026-01-01#bounce",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.33479201374575496,
+        "total_ms": 955.4524580016732,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-28",
+          "group": "contrast",
+          "question": "Mobile alerts stopped reaching devices even though the tokens register. Should both platforms fail over?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#push"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#push",
+          "billing@2026-01-01#drift",
+          "observability@2026-01-01#alerts",
+          "ingress@2026-01-01#tls",
+          "deploy@2026-06-01#config"
+        ],
+        "chosen": "notifications@2026-01-01#push",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.20224996842443943,
+        "total_ms": 805.6903329561464,
+        "input_tokens": 415,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-29",
+          "group": "paraphrase",
+          "question": "The phone carrier is still sending delayed delivery confirmations. Do we resend the messages?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#sms"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#sms",
+          "payments@2026-06-01#webhook",
+          "reports@2026-01-01#late",
+          "notifications@2026-01-01#push",
+          "search@2026-01-01#empty"
+        ],
+        "chosen": "notifications@2026-01-01#sms",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.26829203125089407,
+        "total_ms": 980.6999590364285,
+        "input_tokens": 405,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-30",
+          "group": "paraphrase",
+          "question": "Telemetry disappeared only in one availability zone. What timestamp should I capture before restarting a collector?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#gap"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#gap",
+          "search@2026-01-01#slow",
+          "search@2026-01-01#empty",
+          "cache@2026-01-01#stale",
+          "search@2026-01-01#reindex"
+        ],
+        "chosen": "observability@2026-01-01#gap",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.20637502893805504,
+        "total_ms": 810.4122080258094,
+        "input_tokens": 430,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-31",
+          "group": "exact",
+          "question": "Only edge spans are present. Which header should I check across the service boundary?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#trace"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#trace",
+          "ingress@2026-01-01#dns",
+          "notifications@2026-01-01#push",
+          "ingress@2026-01-01#tls",
+          "payments@2026-06-01#webhook"
+        ],
+        "chosen": "observability@2026-01-01#trace",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.2875410136766732,
+        "total_ms": 566.2636660272256,
+        "input_tokens": 407,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-32",
+          "group": "paraphrase",
+          "question": "One outage woke up several teams with copies of the same alert. When is silencing appropriate?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#alerts"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#duplicates",
+          "observability@2026-01-01#alerts",
+          "workers@2026-01-01#lease",
+          "billing@2026-01-01#drift",
+          "storage@2026-01-01#replication"
+        ],
+        "chosen": "observability@2026-01-01#alerts",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.24108297657221556,
+        "total_ms": 915.6152500072494,
+        "input_tokens": 421,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-33",
+          "group": "version",
+          "question": "How far above stable does error rate need to rise before I pull all canary traffic in May?",
+          "as_of": "2026-05-11",
+          "relevant": [
+            "deploy@2026-01-01#canary"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-01-01#canary",
+          "database@2026-01-01#pool",
+          "ingress@2026-01-01#errors",
+          "observability@2026-01-01#trace",
+          "ingress@2026-01-01#tls"
+        ],
+        "chosen": "deploy@2026-01-01#canary",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.2085419837385416,
+        "total_ms": 1064.2095829825848,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-34",
+          "group": "paraphrase",
+          "question": "A database change couldn't acquire its lock. When do I attempt it again?",
+          "as_of": null,
+          "relevant": [
+            "deploy@2026-06-01#migration"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#migration",
+          "checkout@2026-06-01#duplicates",
+          "checkout@2026-06-01#backlog",
+          "checkout@2026-06-01#dead-letter"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.19287504255771637,
+        "total_ms": 645.1313750003465,
+        "input_tokens": 423,
+        "output_tokens": 6
+      },
+      {
+        "case": {
+          "id": "holdout-35",
+          "group": "exact",
+          "question": "Who approves reapplying the manifest when live configuration drifts?",
+          "as_of": null,
+          "relevant": [
+            "deploy@2026-06-01#config"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-06-01#config",
+          "workers@2026-01-01#lease",
+          "storage@2026-01-01#restore",
+          "reports@2026-01-01#late",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": "deploy@2026-06-01#config",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.17116701928898692,
+        "total_ms": 473.6906249891035,
+        "input_tokens": 403,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-36",
+          "group": "contrast",
+          "question": "Can I terminate an upload that is stalled but still owned by an active client?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#uploads"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "database@2026-06-01#storage",
+          "workers@2026-01-01#lease",
+          "billing@2026-01-01#feed",
+          "storage@2026-01-01#replication"
+        ],
+        "chosen": "storage@2026-01-01#uploads",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.18433301011100411,
+        "total_ms": 805.7078329729848,
+        "input_tokens": 416,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-37",
+          "group": "paraphrase",
+          "question": "Our backup object location is running behind. Where should downloads go in the meantime?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#replication"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#replication",
+          "workers@2026-01-01#lease",
+          "storage@2026-01-01#restore",
+          "checkout@2026-06-01#duplicates",
+          "notifications@2026-01-01#push"
+        ],
+        "chosen": "storage@2026-01-01#replication",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.19041699124500155,
+        "total_ms": 988.5787509847432,
+        "input_tokens": 407,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-38",
+          "group": "exact",
+          "question": "What do I compare the checksum to before promoting an archived object that we restored?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#restore"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#restore",
+          "storage@2026-01-01#replication",
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#lease",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "storage@2026-01-01#restore",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.20087504526600242,
+        "total_ms": 638.4782090317458,
+        "input_tokens": 406,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-39",
+          "group": "exact",
+          "question": "After SSO signing key rotation, which account verifies that the metadata refresh worked?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#sso"
+          ]
+        },
+        "rankings": [
+          "identity@2026-01-01#sso",
+          "billing@2026-01-01#drift",
+          "cache@2026-01-01#stale",
+          "payments@2026-06-01#timeout",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": "identity@2026-01-01#sso",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.18633401487022638,
+        "total_ms": 812.8361669951119,
+        "input_tokens": 436,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-40",
+          "group": "exact",
+          "question": "For a stuck group provisioning cursor, how long without progress triggers a connector restart?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#scim"
+          ]
+        },
+        "rankings": [
+          "identity@2026-01-01#scim",
+          "payments@2026-06-01#rate-limit",
+          "checkout@2026-06-01#duplicates",
+          "billing@2026-01-01#schedule",
+          "search@2026-01-01#empty"
+        ],
+        "chosen": "identity@2026-01-01#scim",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.18295797053724527,
+        "total_ms": 649.9980409280397,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-41",
+          "group": "contrast",
+          "question": "When lots of users get logged out, what condition justifies restoring the former session lifetime?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#session"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "identity@2026-01-01#session",
+          "ingress@2026-01-01#dns",
+          "storage@2026-01-01#restore",
+          "billing@2026-01-01#drift"
+        ],
+        "chosen": "identity@2026-01-01#session",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.19799999427050352,
+        "total_ms": 994.7418330120854,
+        "input_tokens": 418,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-42",
+          "group": "contrast",
+          "question": "One input partition was missing from the posted daily report. What must pass before it goes out again?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#data"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#data",
+          "reports@2026-01-01#totals",
+          "observability@2026-01-01#gap",
+          "checkout@2026-06-01#backlog",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": "reports@2026-01-01#data",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.22387498756870627,
+        "total_ms": 641.9452499831095,
+        "input_tokens": 430,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-43",
+          "group": "paraphrase",
+          "question": "The dashboard and the export use different cutoffs. Which figures are authoritative for accounting sign-off?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#totals"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#totals",
+          "identity@2026-01-01#session",
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#lease",
+          "workers@2026-01-01#memory"
+        ],
+        "chosen": "reports@2026-01-01#totals",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.20116596715524793,
+        "total_ms": 477.7909989352338,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-44",
+          "group": "out-of-scope",
+          "question": "Where do I request a new company laptop?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "search@2026-01-01#reindex",
+          "storage@2026-01-01#uploads",
+          "ingress@2026-01-01#tls",
+          "workers@2026-01-01#disk",
+          "billing@2026-01-01#schedule"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.1401670160703361,
+        "total_ms": 1047.6759169832803,
+        "input_tokens": 408,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-45",
+          "group": "out-of-scope",
+          "question": "Does the handbook cover booking a meeting room in Milan?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "search@2026-01-01#reindex",
+          "checkout@2026-06-01#duplicates",
+          "ingress@2026-01-01#tls",
+          "ingress@2026-01-01#errors",
+          "identity@2026-01-01#sso"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.15891605289652944,
+        "total_ms": 1200.661666051019,
+        "input_tokens": 425,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-46",
+          "group": "near-miss",
+          "question": "What is the escalation phone number for provider HTTP 429?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#rate-limit",
+          "workers@2026-01-01#lease",
+          "payments@2026-06-01#webhook",
+          "identity@2026-01-01#scim",
+          "payments@2026-06-01#timeout"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.2370420261286199,
+        "total_ms": 999.5782090118155,
+        "input_tokens": 422,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-47",
+          "group": "near-miss",
+          "question": "Which command changes Redis maxmemory to 16 GiB?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "identity@2026-01-01#session",
+          "search@2026-01-01#slow",
+          "deploy@2026-06-01#canary"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.1413749996572733,
+        "total_ms": 794.954500044696,
+        "input_tokens": 419,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-48",
+          "group": "near-miss",
+          "question": "What is the password rotation schedule for the database replica?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "database@2026-06-01#replica",
+          "identity@2026-01-01#sso",
+          "database@2026-06-01#pool",
+          "workers@2026-01-01#lease",
+          "checkout@2026-06-01#backlog"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.23083400446921587,
+        "total_ms": 997.8587920195423,
+        "input_tokens": 430,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-49",
+          "group": "near-miss",
+          "question": "What is the DNS resolver's IP address in the staging zone?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "ingress@2026-01-01#dns",
+          "billing@2026-01-01#feed",
+          "observability@2026-01-01#gap",
+          "checkout@2026-06-01#duplicates",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.16375002451241016,
+        "total_ms": 1116.8129590223543,
+        "input_tokens": 421,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-50",
+          "group": "near-miss",
+          "question": "What is the webhook signing secret used by the payment provider?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#webhook",
+          "identity@2026-01-01#sso",
+          "payments@2026-06-01#rate-limit",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.165749981533736,
+        "total_ms": 319.87687497166917,
+        "input_tokens": 429,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-51",
+          "group": "near-miss",
+          "question": "How large is the object-store multipart upload size limit in GiB?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#lease",
+          "storage@2026-01-01#replication",
+          "ingress@2026-01-01#tls",
+          "storage@2026-01-01#restore"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.29633298981934786,
+        "total_ms": 912.3347079730593,
+        "input_tokens": 405,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-52",
+          "group": "version",
+          "question": "What was the TLS certificate replacement procedure on December 12, 2025?",
+          "as_of": "2025-12-12",
+          "relevant": []
+        },
+        "rankings": [],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.003374996595084667,
+        "total_ms": 0.004332978278398514,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "case": {
+          "id": "holdout-53",
+          "group": "paraphrase",
+          "question": "Which report banner is required when inventory was delayed?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#late"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#late",
+          "reports@2026-01-01#data",
+          "reports@2026-01-01#totals",
+          "workers@2026-01-01#lease",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": "reports@2026-01-01#late",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 0.206666998565197,
+        "total_ms": 1008.9982079807669,
+        "input_tokens": 407,
+        "output_tokens": 7
+      }
+    ],
+    "dense": [
+      {
+        "case": {
+          "id": "holdout-01",
+          "group": "exact",
+          "question": "Checkout completion ledger already contains this checkout ID. Should we replay the payment on redelivery?",
+          "as_of": null,
+          "relevant": [
+            "checkout@2026-06-01#duplicates"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#duplicates",
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#webhook",
+          "billing@2026-01-01#feed",
+          "checkout@2026-06-01#dead-letter"
+        ],
+        "chosen": "checkout@2026-06-01#duplicates",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.590791009832174,
+        "total_ms": 800.9366660262458,
+        "input_tokens": 416,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-02",
+          "group": "contrast",
+          "question": "The dead-letter failure is fixed. How should I verify redrive before releasing all messages?",
+          "as_of": null,
+          "relevant": [
+            "checkout@2026-06-01#dead-letter"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#dead-letter",
+          "notifications@2026-01-01#sms",
+          "notifications@2026-01-01#push",
+          "storage@2026-01-01#restore",
+          "notifications@2026-01-01#bounce"
+        ],
+        "chosen": "checkout@2026-06-01#dead-letter",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.094207961112261,
+        "total_ms": 953.5412499681115,
+        "input_tokens": 398,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-03",
+          "group": "version",
+          "question": "Oldest checkout message has been 110 seconds old for five minutes. What does the September procedure say?",
+          "as_of": "2026-09-08",
+          "relevant": [
+            "checkout@2026-06-01#backlog"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#backlog",
+          "notifications@2026-01-01#sms",
+          "payments@2026-06-01#rate-limit",
+          "checkout@2026-06-01#dead-letter",
+          "database@2026-06-01#replica"
+        ],
+        "chosen": "checkout@2026-06-01#backlog",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.2153749489225447,
+        "total_ms": 737.5482919742353,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-04",
+          "group": "version",
+          "question": "On March 3, what wait threshold and replica count applied to the checkout backlog?",
+          "as_of": "2026-03-03",
+          "relevant": [
+            "checkout@2026-01-01#backlog"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-01-01#backlog",
+          "database@2026-01-01#replica",
+          "payments@2026-01-01#webhook",
+          "payments@2026-01-01#rate-limit",
+          "identity@2026-01-01#scim"
+        ],
+        "chosen": "checkout@2026-01-01#backlog",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.3181250328198075,
+        "total_ms": 648.1964160338975,
+        "input_tokens": 411,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-05",
+          "group": "version",
+          "question": "Billing upstream responds HTTP 429. What concurrency limit is active as of November 2?",
+          "as_of": "2026-11-02",
+          "relevant": [
+            "payments@2026-06-01#rate-limit"
+          ]
+        },
+        "rankings": [
+          "payments@2026-06-01#rate-limit",
+          "ingress@2026-01-01#errors",
+          "storage@2026-01-01#uploads",
+          "checkout@2026-06-01#backlog",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": "payments@2026-06-01#rate-limit",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.294249985832721,
+        "total_ms": 804.294417030178,
+        "input_tokens": 445,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-06",
+          "group": "version",
+          "question": "What parallelism did the billing incident guide prescribe for throttling back in February?",
+          "as_of": "2026-02-12",
+          "relevant": [
+            "payments@2026-01-01#rate-limit"
+          ]
+        },
+        "rankings": [
+          "payments@2026-01-01#rate-limit",
+          "billing@2026-01-01#feed",
+          "billing@2026-01-01#schedule",
+          "billing@2026-01-01#drift",
+          "database@2026-01-01#replica"
+        ],
+        "chosen": "payments@2026-01-01#rate-limit",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.435541981365532,
+        "total_ms": 1118.8502089935355,
+        "input_tokens": 420,
+        "output_tokens": 14
+      },
+      {
+        "case": {
+          "id": "holdout-07",
+          "group": "contrast",
+          "question": "A charge was submitted and the client never got a response. When is another attempt allowed?",
+          "as_of": null,
+          "relevant": [
+            "payments@2026-06-01#timeout"
+          ]
+        },
+        "rankings": [
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#rate-limit",
+          "payments@2026-06-01#webhook",
+          "checkout@2026-06-01#dead-letter",
+          "storage@2026-01-01#uploads"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.1960830092430115,
+        "total_ms": 806.9466250599362,
+        "input_tokens": 422,
+        "output_tokens": 6
+      },
+      {
+        "case": {
+          "id": "holdout-08",
+          "group": "paraphrase",
+          "question": "The payment partner says it sent confirmations but we didn't see them. Which deliveries can we play back?",
+          "as_of": null,
+          "relevant": [
+            "payments@2026-06-01#webhook"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#duplicates",
+          "payments@2026-06-01#webhook",
+          "notifications@2026-01-01#push",
+          "payments@2026-06-01#timeout",
+          "notifications@2026-01-01#sms"
+        ],
+        "chosen": "payments@2026-06-01#webhook",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.206999972462654,
+        "total_ms": 883.0119160120375,
+        "input_tokens": 410,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-09",
+          "group": "exact",
+          "question": "Every Postgres connection is taken. May I kill the holder of a long transaction myself?",
+          "as_of": null,
+          "relevant": [
+            "database@2026-06-01#pool"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#pool",
+          "payments@2026-06-01#rate-limit",
+          "payments@2026-06-01#timeout",
+          "storage@2026-01-01#uploads",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "database@2026-06-01#pool",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.385459003970027,
+        "total_ms": 817.0837499783374,
+        "input_tokens": 429,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-10",
+          "group": "version",
+          "question": "On June 1, what database delay first calls for moving order status traffic?",
+          "as_of": "2026-06-01",
+          "relevant": [
+            "database@2026-06-01#replica"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#replica",
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#migration",
+          "database@2026-06-01#storage",
+          "payments@2026-06-01#rate-limit"
+        ],
+        "chosen": "database@2026-06-01#replica",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.9639159804210067,
+        "total_ms": 959.2831659829244,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-11",
+          "group": "contrast",
+          "question": "Database volume reads 85%. Which two things should I inspect before increasing space?",
+          "as_of": null,
+          "relevant": [
+            "database@2026-06-01#storage"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#storage",
+          "storage@2026-01-01#uploads",
+          "search@2026-01-01#slow",
+          "workers@2026-01-01#disk",
+          "storage@2026-01-01#replication"
+        ],
+        "chosen": "database@2026-06-01#storage",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.1220410019159317,
+        "total_ms": 796.9088740064763,
+        "input_tokens": 414,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-12",
+          "group": "exact",
+          "question": "Which flag should I disable when the biggest Redis keys are expanded session objects?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#eviction"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "workers@2026-01-01#memory",
+          "cache@2026-01-01#stale",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": "cache@2026-01-01#eviction",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.1694169738329947,
+        "total_ms": 649.3573759798892,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-13",
+          "group": "exact",
+          "question": "Redis SLOWLOG after release: how do I distinguish execution latency from pool contention?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#latency"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#latency",
+          "cache@2026-01-01#eviction",
+          "checkout@2026-06-01#backlog",
+          "deploy@2026-06-01#canary",
+          "deploy@2026-06-01#migration"
+        ],
+        "chosen": "cache@2026-01-01#latency",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.726291994098574,
+        "total_ms": 802.9061669949442,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-14",
+          "group": "paraphrase",
+          "question": "A customer edited their profile, yet reads still show the old value. How narrowly should I invalidate?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#stale"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#stale",
+          "storage@2026-01-01#restore",
+          "billing@2026-01-01#drift",
+          "billing@2026-01-01#feed",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "cache@2026-01-01#stale",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.946042026858777,
+        "total_ms": 963.8445420423523,
+        "input_tokens": 418,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-15",
+          "group": "paraphrase",
+          "question": "The website's edge cert was rotated. Where should I verify the new expiration date?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#tls"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#tls",
+          "identity@2026-01-01#sso",
+          "payments@2026-06-01#timeout",
+          "deploy@2026-06-01#config",
+          "payments@2026-06-01#rate-limit"
+        ],
+        "chosen": "ingress@2026-01-01#tls",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.185165987815708,
+        "total_ms": 795.1242489507422,
+        "input_tokens": 430,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-16",
+          "group": "exact",
+          "question": "After rollout, upstream connect failures and gateway 502s climb as ready endpoints disappear. Where should traffic go?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#errors"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#errors",
+          "deploy@2026-06-01#canary",
+          "deploy@2026-06-01#migration",
+          "payments@2026-06-01#rate-limit",
+          "ingress@2026-01-01#dns"
+        ],
+        "chosen": "ingress@2026-01-01#errors",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.2382080098614097,
+        "total_ms": 809.4163330388255,
+        "input_tokens": 444,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-17",
+          "group": "paraphrase",
+          "question": "Names resolve sporadically. Under what scope of impact does the network team need a page?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#dns"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#dns",
+          "observability@2026-01-01#alerts",
+          "ingress@2026-01-01#errors",
+          "payments@2026-06-01#webhook",
+          "reports@2026-01-01#late"
+        ],
+        "chosen": "ingress@2026-01-01#dns",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.357208963483572,
+        "total_ms": 959.8289179848507,
+        "input_tokens": 428,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-18",
+          "group": "paraphrase",
+          "question": "The catalog refresh failed halfway through. Is it safe to point customer reads at the replacement yet?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#reindex"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#dead-letter",
+          "database@2026-06-01#replica",
+          "search@2026-01-01#reindex",
+          "observability@2026-01-01#gap",
+          "storage@2026-01-01#restore"
+        ],
+        "chosen": "search@2026-01-01#reindex",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.374874999281019,
+        "total_ms": 959.9282919662073,
+        "input_tokens": 414,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-19",
+          "group": "contrast",
+          "question": "Our popular product keyword suddenly returns nothing. How can I isolate inventory filtering?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#empty"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#empty",
+          "search@2026-01-01#slow",
+          "search@2026-01-01#reindex",
+          "reports@2026-01-01#late",
+          "storage@2026-01-01#restore"
+        ],
+        "chosen": "search@2026-01-01#empty",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.1527919927611947,
+        "total_ms": 644.229749974329,
+        "input_tokens": 413,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-20",
+          "group": "contrast",
+          "question": "One catalog partition is responsible for the slowness. Should we redistribute it while processors are saturated?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#slow"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#slow",
+          "cache@2026-01-01#latency",
+          "storage@2026-01-01#replication",
+          "observability@2026-01-01#gap",
+          "workers@2026-01-01#disk"
+        ],
+        "chosen": "search@2026-01-01#slow",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.206083958502859,
+        "total_ms": 644.3464169278741,
+        "input_tokens": 427,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-21",
+          "group": "exact",
+          "question": "EXPORT_FS_FULL: which files are eligible for removal, and how many workers should resume?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#disk"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory",
+          "workers@2026-01-01#lease",
+          "storage@2026-01-01#uploads",
+          "checkout@2026-06-01#backlog"
+        ],
+        "chosen": "workers@2026-01-01#disk",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 5.695165949873626,
+        "total_ms": 793.5389579506591,
+        "input_tokens": 427,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-22",
+          "group": "paraphrase",
+          "question": "Generating a large export keeps exhausting RAM. How do we limit the amount held at once?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#memory"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#memory",
+          "workers@2026-01-01#disk",
+          "storage@2026-01-01#uploads",
+          "checkout@2026-06-01#backlog",
+          "cache@2026-01-01#eviction"
+        ],
+        "chosen": "workers@2026-01-01#memory",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.649917013011873,
+        "total_ms": 1152.6159580098465,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-23",
+          "group": "contrast",
+          "question": "A timed-out background export may have finished without acknowledgement. What proves we shouldn't put it back on the queue?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#lease"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#backlog",
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory",
+          "workers@2026-01-01#lease",
+          "checkout@2026-06-01#dead-letter"
+        ],
+        "chosen": "workers@2026-01-01#lease",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.30550002399832,
+        "total_ms": 1051.647000014782,
+        "input_tokens": 430,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-24",
+          "group": "paraphrase",
+          "question": "A customer's invoice is higher than our books. What should happen before the comparison continues?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#drift"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#drift",
+          "database@2026-06-01#storage",
+          "billing@2026-01-01#feed",
+          "billing@2026-01-01#schedule",
+          "payments@2026-06-01#webhook"
+        ],
+        "chosen": "billing@2026-01-01#drift",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.1762089929543436,
+        "total_ms": 733.1384999561124,
+        "input_tokens": 414,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-25",
+          "group": "paraphrase",
+          "question": "Yesterday's settlement batch never ran. What must pass before we start the actual make-up job?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#schedule"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#schedule",
+          "reports@2026-01-01#late",
+          "identity@2026-01-01#session",
+          "checkout@2026-06-01#backlog",
+          "workers@2026-01-01#disk"
+        ],
+        "chosen": "billing@2026-01-01#schedule",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.1755419806577265,
+        "total_ms": 952.6854999712668,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-26",
+          "group": "exact",
+          "question": "The daily bank feed hasn't arrived at 08:00 UTC. Can we mark the previous balances final?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#feed"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#feed",
+          "billing@2026-01-01#schedule",
+          "reports@2026-01-01#data",
+          "reports@2026-01-01#late",
+          "reports@2026-01-01#totals"
+        ],
+        "chosen": "billing@2026-01-01#feed",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.457624978385866,
+        "total_ms": 1192.2045419923961,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-27",
+          "group": "paraphrase",
+          "question": "One marketing send is generating lots of hard failures. Can we keep account confirmation emails going?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#bounce"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#bounce",
+          "notifications@2026-01-01#push",
+          "checkout@2026-06-01#dead-letter",
+          "payments@2026-06-01#webhook",
+          "notifications@2026-01-01#sms"
+        ],
+        "chosen": "notifications@2026-01-01#bounce",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.034292011056095,
+        "total_ms": 778.4462079871446,
+        "input_tokens": 400,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-28",
+          "group": "contrast",
+          "question": "Mobile alerts stopped reaching devices even though the tokens register. Should both platforms fail over?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#push"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#push",
+          "notifications@2026-01-01#sms",
+          "payments@2026-06-01#webhook",
+          "notifications@2026-01-01#bounce",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": "notifications@2026-01-01#push",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.5256670089438558,
+        "total_ms": 731.9475000258535,
+        "input_tokens": 403,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-29",
+          "group": "paraphrase",
+          "question": "The phone carrier is still sending delayed delivery confirmations. Do we resend the messages?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#sms"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#sms",
+          "notifications@2026-01-01#push",
+          "payments@2026-06-01#webhook",
+          "notifications@2026-01-01#bounce",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": "notifications@2026-01-01#sms",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 5.7232920080423355,
+        "total_ms": 752.8388340142556,
+        "input_tokens": 398,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-30",
+          "group": "paraphrase",
+          "question": "Telemetry disappeared only in one availability zone. What timestamp should I capture before restarting a collector?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#gap"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#gap",
+          "storage@2026-01-01#replication",
+          "database@2026-06-01#replica",
+          "storage@2026-01-01#restore",
+          "checkout@2026-06-01#backlog"
+        ],
+        "chosen": "observability@2026-01-01#gap",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.677541961427778,
+        "total_ms": 1021.0309999529272,
+        "input_tokens": 418,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-31",
+          "group": "exact",
+          "question": "Only edge spans are present. Which header should I check across the service boundary?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#trace"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#trace",
+          "ingress@2026-01-01#errors",
+          "ingress@2026-01-01#dns",
+          "ingress@2026-01-01#tls",
+          "deploy@2026-06-01#canary"
+        ],
+        "chosen": "observability@2026-01-01#trace",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 5.740583990700543,
+        "total_ms": 888.5454169940203,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-32",
+          "group": "paraphrase",
+          "question": "One outage woke up several teams with copies of the same alert. When is silencing appropriate?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#alerts"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#alerts",
+          "notifications@2026-01-01#bounce",
+          "identity@2026-01-01#session",
+          "notifications@2026-01-01#push",
+          "notifications@2026-01-01#sms"
+        ],
+        "chosen": "observability@2026-01-01#alerts",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.2626670436002314,
+        "total_ms": 741.1788760218769,
+        "input_tokens": 411,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-33",
+          "group": "version",
+          "question": "How far above stable does error rate need to rise before I pull all canary traffic in May?",
+          "as_of": "2026-05-11",
+          "relevant": [
+            "deploy@2026-01-01#canary"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-01-01#canary",
+          "ingress@2026-01-01#errors",
+          "payments@2026-01-01#rate-limit",
+          "notifications@2026-01-01#bounce",
+          "database@2026-01-01#replica"
+        ],
+        "chosen": "deploy@2026-01-01#canary",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.753249988425523,
+        "total_ms": 824.0443750401028,
+        "input_tokens": 423,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-34",
+          "group": "paraphrase",
+          "question": "A database change couldn't acquire its lock. When do I attempt it again?",
+          "as_of": null,
+          "relevant": [
+            "deploy@2026-06-01#migration"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-06-01#migration",
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#config",
+          "payments@2026-06-01#timeout",
+          "identity@2026-01-01#sso"
+        ],
+        "chosen": "deploy@2026-06-01#migration",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.02925000526011,
+        "total_ms": 1103.401959000621,
+        "input_tokens": 432,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-35",
+          "group": "exact",
+          "question": "Who approves reapplying the manifest when live configuration drifts?",
+          "as_of": null,
+          "relevant": [
+            "deploy@2026-06-01#config"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-06-01#config",
+          "identity@2026-01-01#session",
+          "identity@2026-01-01#scim",
+          "deploy@2026-06-01#canary",
+          "notifications@2026-01-01#push"
+        ],
+        "chosen": "deploy@2026-06-01#config",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.1987919937819242,
+        "total_ms": 653.8145009544678,
+        "input_tokens": 415,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-36",
+          "group": "contrast",
+          "question": "Can I terminate an upload that is stalled but still owned by an active client?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#uploads"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "notifications@2026-01-01#push",
+          "workers@2026-01-01#lease",
+          "database@2026-06-01#pool",
+          "payments@2026-06-01#timeout"
+        ],
+        "chosen": "storage@2026-01-01#uploads",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 7.374582986813039,
+        "total_ms": 841.2978739943355,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-37",
+          "group": "paraphrase",
+          "question": "Our backup object location is running behind. Where should downloads go in the meantime?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#replication"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "storage@2026-01-01#replication",
+          "storage@2026-01-01#restore",
+          "notifications@2026-01-01#push",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 4.206957994028926,
+        "total_ms": 909.627457964234,
+        "input_tokens": 410,
+        "output_tokens": 6
+      },
+      {
+        "case": {
+          "id": "holdout-38",
+          "group": "exact",
+          "question": "What do I compare the checksum to before promoting an archived object that we restored?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#restore"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#restore",
+          "storage@2026-01-01#replication",
+          "observability@2026-01-01#gap",
+          "observability@2026-01-01#trace",
+          "checkout@2026-06-01#dead-letter"
+        ],
+        "chosen": "storage@2026-01-01#restore",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.772334010340273,
+        "total_ms": 1029.968376038596,
+        "input_tokens": 406,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-39",
+          "group": "exact",
+          "question": "After SSO signing key rotation, which account verifies that the metadata refresh worked?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#sso"
+          ]
+        },
+        "rankings": [
+          "identity@2026-01-01#sso",
+          "cache@2026-01-01#stale",
+          "deploy@2026-06-01#config",
+          "identity@2026-01-01#session",
+          "cache@2026-01-01#eviction"
+        ],
+        "chosen": "identity@2026-01-01#sso",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.2327910303138196,
+        "total_ms": 662.3977500712499,
+        "input_tokens": 427,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-40",
+          "group": "exact",
+          "question": "For a stuck group provisioning cursor, how long without progress triggers a connector restart?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#scim"
+          ]
+        },
+        "rankings": [
+          "identity@2026-01-01#scim",
+          "checkout@2026-06-01#backlog",
+          "storage@2026-01-01#uploads",
+          "notifications@2026-01-01#push",
+          "deploy@2026-06-01#config"
+        ],
+        "chosen": "identity@2026-01-01#scim",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.290833963546902,
+        "total_ms": 829.8245840123855,
+        "input_tokens": 421,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-41",
+          "group": "contrast",
+          "question": "When lots of users get logged out, what condition justifies restoring the former session lifetime?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#session"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#stale",
+          "identity@2026-01-01#session",
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "checkout@2026-06-01#backlog"
+        ],
+        "chosen": "identity@2026-01-01#session",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.270415985956788,
+        "total_ms": 998.6794160213321,
+        "input_tokens": 431,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-42",
+          "group": "contrast",
+          "question": "One input partition was missing from the posted daily report. What must pass before it goes out again?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#data"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#data",
+          "billing@2026-01-01#feed",
+          "reports@2026-01-01#late",
+          "reports@2026-01-01#totals",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "reports@2026-01-01#data",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.299500025808811,
+        "total_ms": 1019.0138750476763,
+        "input_tokens": 417,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-43",
+          "group": "paraphrase",
+          "question": "The dashboard and the export use different cutoffs. Which figures are authoritative for accounting sign-off?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#totals"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#totals",
+          "identity@2026-01-01#session",
+          "workers@2026-01-01#disk",
+          "reports@2026-01-01#late",
+          "billing@2026-01-01#drift"
+        ],
+        "chosen": "reports@2026-01-01#totals",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.3050000201910734,
+        "total_ms": 484.7760829725303,
+        "input_tokens": 423,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-44",
+          "group": "out-of-scope",
+          "question": "Where do I request a new company laptop?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#webhook",
+          "identity@2026-01-01#scim",
+          "notifications@2026-01-01#push",
+          "reports@2026-01-01#late",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 4.0484589990228415,
+        "total_ms": 1091.2367919809185,
+        "input_tokens": 407,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-45",
+          "group": "out-of-scope",
+          "question": "Does the handbook cover booking a meeting room in Milan?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "observability@2026-01-01#alerts",
+          "billing@2026-01-01#schedule",
+          "identity@2026-01-01#session",
+          "billing@2026-01-01#feed",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 4.681791993789375,
+        "total_ms": 1056.8586249719374,
+        "input_tokens": 413,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-46",
+          "group": "near-miss",
+          "question": "What is the escalation phone number for provider HTTP 429?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#rate-limit",
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#webhook",
+          "ingress@2026-01-01#tls",
+          "notifications@2026-01-01#push"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 5.077707988675684,
+        "total_ms": 1142.6971250330098,
+        "input_tokens": 415,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-47",
+          "group": "near-miss",
+          "question": "Which command changes Redis maxmemory to 16 GiB?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "workers@2026-01-01#memory",
+          "workers@2026-01-01#disk",
+          "checkout@2026-06-01#backlog"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.365833021234721,
+        "total_ms": 785.9350829967298,
+        "input_tokens": 422,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-48",
+          "group": "near-miss",
+          "question": "What is the password rotation schedule for the database replica?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "database@2026-06-01#replica",
+          "storage@2026-01-01#replication",
+          "identity@2026-01-01#sso",
+          "checkout@2026-06-01#backlog",
+          "payments@2026-06-01#rate-limit"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.1223330297507346,
+        "total_ms": 980.1240410306491,
+        "input_tokens": 429,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-49",
+          "group": "near-miss",
+          "question": "What is the DNS resolver's IP address in the staging zone?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "ingress@2026-01-01#dns",
+          "observability@2026-01-01#gap",
+          "payments@2026-06-01#timeout",
+          "deploy@2026-06-01#config",
+          "search@2026-01-01#reindex"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 5.0373750273138285,
+        "total_ms": 990.9604589920491,
+        "input_tokens": 423,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-50",
+          "group": "near-miss",
+          "question": "What is the webhook signing secret used by the payment provider?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#webhook",
+          "payments@2026-06-01#timeout",
+          "identity@2026-01-01#session",
+          "payments@2026-06-01#rate-limit",
+          "identity@2026-01-01#sso"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.1515409937128425,
+        "total_ms": 1234.7318749525584,
+        "input_tokens": 428,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-51",
+          "group": "near-miss",
+          "question": "How large is the object-store multipart upload size limit in GiB?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#memory",
+          "storage@2026-01-01#replication",
+          "database@2026-06-01#storage",
+          "workers@2026-01-01#disk"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 4.412042035255581,
+        "total_ms": 645.5522500327788,
+        "input_tokens": 411,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-52",
+          "group": "version",
+          "question": "What was the TLS certificate replacement procedure on December 12, 2025?",
+          "as_of": "2025-12-12",
+          "relevant": []
+        },
+        "rankings": [],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.0027500209398567677,
+        "total_ms": 0.0030410592444241047,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "case": {
+          "id": "holdout-53",
+          "group": "paraphrase",
+          "question": "Which report banner is required when inventory was delayed?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#late"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#late",
+          "payments@2026-06-01#webhook",
+          "reports@2026-01-01#data",
+          "notifications@2026-01-01#sms",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": "reports@2026-01-01#late",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.949749981984496,
+        "total_ms": 763.2687079603784,
+        "input_tokens": 400,
+        "output_tokens": 7
+      }
+    ],
+    "hybrid": [
+      {
+        "case": {
+          "id": "holdout-01",
+          "group": "exact",
+          "question": "Checkout completion ledger already contains this checkout ID. Should we replay the payment on redelivery?",
+          "as_of": null,
+          "relevant": [
+            "checkout@2026-06-01#duplicates"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#duplicates",
+          "payments@2026-06-01#webhook",
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#rate-limit",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": "checkout@2026-06-01#duplicates",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.3750409493222833,
+        "total_ms": 794.0280819893815,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-02",
+          "group": "contrast",
+          "question": "The dead-letter failure is fixed. How should I verify redrive before releasing all messages?",
+          "as_of": null,
+          "relevant": [
+            "checkout@2026-06-01#dead-letter"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#dead-letter",
+          "billing@2026-01-01#feed",
+          "ingress@2026-01-01#tls",
+          "notifications@2026-01-01#sms",
+          "database@2026-06-01#pool"
+        ],
+        "chosen": "checkout@2026-06-01#dead-letter",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.311375039629638,
+        "total_ms": 716.927667031996,
+        "input_tokens": 414,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-03",
+          "group": "version",
+          "question": "Oldest checkout message has been 110 seconds old for five minutes. What does the September procedure say?",
+          "as_of": "2026-09-08",
+          "relevant": [
+            "checkout@2026-06-01#backlog"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#backlog",
+          "checkout@2026-06-01#dead-letter",
+          "database@2026-06-01#replica",
+          "checkout@2026-06-01#duplicates",
+          "payments@2026-06-01#rate-limit"
+        ],
+        "chosen": "checkout@2026-06-01#backlog",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.8449160056188703,
+        "total_ms": 1055.604541033972,
+        "input_tokens": 429,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-04",
+          "group": "version",
+          "question": "On March 3, what wait threshold and replica count applied to the checkout backlog?",
+          "as_of": "2026-03-03",
+          "relevant": [
+            "checkout@2026-01-01#backlog"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-01-01#backlog",
+          "database@2026-01-01#replica",
+          "payments@2026-01-01#rate-limit",
+          "checkout@2026-01-01#duplicates",
+          "identity@2026-01-01#scim"
+        ],
+        "chosen": "checkout@2026-01-01#backlog",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 6.63116603391245,
+        "total_ms": 651.3517500134185,
+        "input_tokens": 413,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-05",
+          "group": "version",
+          "question": "Billing upstream responds HTTP 429. What concurrency limit is active as of November 2?",
+          "as_of": "2026-11-02",
+          "relevant": [
+            "payments@2026-06-01#rate-limit"
+          ]
+        },
+        "rankings": [
+          "payments@2026-06-01#rate-limit",
+          "storage@2026-01-01#uploads",
+          "ingress@2026-01-01#errors",
+          "billing@2026-01-01#drift",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": "payments@2026-06-01#rate-limit",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 5.15375001123175,
+        "total_ms": 648.026957991533,
+        "input_tokens": 442,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-06",
+          "group": "version",
+          "question": "What parallelism did the billing incident guide prescribe for throttling back in February?",
+          "as_of": "2026-02-12",
+          "relevant": [
+            "payments@2026-01-01#rate-limit"
+          ]
+        },
+        "rankings": [
+          "payments@2026-01-01#rate-limit",
+          "billing@2026-01-01#schedule",
+          "billing@2026-01-01#drift",
+          "billing@2026-01-01#feed",
+          "payments@2026-01-01#timeout"
+        ],
+        "chosen": "payments@2026-01-01#rate-limit",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.3552080276422203,
+        "total_ms": 807.1840830380097,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-07",
+          "group": "contrast",
+          "question": "A charge was submitted and the client never got a response. When is another attempt allowed?",
+          "as_of": null,
+          "relevant": [
+            "payments@2026-06-01#timeout"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "checkout@2026-06-01#duplicates",
+          "reports@2026-01-01#late",
+          "observability@2026-01-01#alerts",
+          "payments@2026-06-01#timeout"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 4.410542023833841,
+        "total_ms": 956.8730830214918,
+        "input_tokens": 420,
+        "output_tokens": 6
+      },
+      {
+        "case": {
+          "id": "holdout-08",
+          "group": "paraphrase",
+          "question": "The payment partner says it sent confirmations but we didn't see them. Which deliveries can we play back?",
+          "as_of": null,
+          "relevant": [
+            "payments@2026-06-01#webhook"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#push",
+          "checkout@2026-06-01#duplicates",
+          "payments@2026-06-01#webhook",
+          "payments@2026-06-01#timeout",
+          "checkout@2026-06-01#dead-letter"
+        ],
+        "chosen": "payments@2026-06-01#webhook",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.471417003311217,
+        "total_ms": 718.7947090133093,
+        "input_tokens": 416,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-09",
+          "group": "exact",
+          "question": "Every Postgres connection is taken. May I kill the holder of a long transaction myself?",
+          "as_of": null,
+          "relevant": [
+            "database@2026-06-01#pool"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#migration",
+          "checkout@2026-06-01#duplicates",
+          "payments@2026-06-01#rate-limit",
+          "cache@2026-01-01#latency"
+        ],
+        "chosen": "database@2026-06-01#pool",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 8.730541972909123,
+        "total_ms": 659.8233329714276,
+        "input_tokens": 431,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-10",
+          "group": "version",
+          "question": "On June 1, what database delay first calls for moving order status traffic?",
+          "as_of": "2026-06-01",
+          "relevant": [
+            "database@2026-06-01#replica"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#replica",
+          "database@2026-06-01#pool",
+          "database@2026-06-01#storage",
+          "storage@2026-01-01#replication",
+          "deploy@2026-06-01#migration"
+        ],
+        "chosen": "database@2026-06-01#replica",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.8810830446891487,
+        "total_ms": 637.5054999953136,
+        "input_tokens": 415,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-11",
+          "group": "contrast",
+          "question": "Database volume reads 85%. Which two things should I inspect before increasing space?",
+          "as_of": null,
+          "relevant": [
+            "database@2026-06-01#storage"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#storage",
+          "database@2026-06-01#replica",
+          "storage@2026-01-01#replication",
+          "workers@2026-01-01#disk",
+          "deploy@2026-06-01#canary"
+        ],
+        "chosen": "database@2026-06-01#storage",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.318375034723431,
+        "total_ms": 967.1501670381986,
+        "input_tokens": 411,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-12",
+          "group": "exact",
+          "question": "Which flag should I disable when the biggest Redis keys are expanded session objects?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#eviction"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "cache@2026-01-01#stale",
+          "observability@2026-01-01#alerts",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": "cache@2026-01-01#eviction",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.8968329899944365,
+        "total_ms": 637.4579159892164,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-13",
+          "group": "exact",
+          "question": "Redis SLOWLOG after release: how do I distinguish execution latency from pool contention?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#latency"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#latency",
+          "cache@2026-01-01#eviction",
+          "database@2026-06-01#pool",
+          "search@2026-01-01#slow",
+          "observability@2026-01-01#gap"
+        ],
+        "chosen": "cache@2026-01-01#latency",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.4130000276491046,
+        "total_ms": 640.3921250021085,
+        "input_tokens": 428,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-14",
+          "group": "paraphrase",
+          "question": "A customer edited their profile, yet reads still show the old value. How narrowly should I invalidate?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#stale"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#stale",
+          "search@2026-01-01#reindex",
+          "database@2026-06-01#replica",
+          "billing@2026-01-01#schedule",
+          "storage@2026-01-01#replication"
+        ],
+        "chosen": "cache@2026-01-01#stale",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.311874985229224,
+        "total_ms": 808.5792919737287,
+        "input_tokens": 423,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-15",
+          "group": "paraphrase",
+          "question": "The website's edge cert was rotated. Where should I verify the new expiration date?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#tls"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#tls",
+          "billing@2026-01-01#feed",
+          "identity@2026-01-01#sso",
+          "deploy@2026-06-01#config",
+          "ingress@2026-01-01#dns"
+        ],
+        "chosen": "ingress@2026-01-01#tls",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.653708019759506,
+        "total_ms": 1040.2553750318475,
+        "input_tokens": 427,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-16",
+          "group": "exact",
+          "question": "After rollout, upstream connect failures and gateway 502s climb as ready endpoints disappear. Where should traffic go?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#errors"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#errors",
+          "deploy@2026-06-01#canary",
+          "deploy@2026-06-01#migration",
+          "deploy@2026-06-01#config",
+          "payments@2026-06-01#rate-limit"
+        ],
+        "chosen": "ingress@2026-01-01#errors",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.47091699950397,
+        "total_ms": 480.632999970112,
+        "input_tokens": 439,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-17",
+          "group": "paraphrase",
+          "question": "Names resolve sporadically. Under what scope of impact does the network team need a page?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#dns"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#alerts",
+          "ingress@2026-01-01#dns",
+          "identity@2026-01-01#session",
+          "reports@2026-01-01#late",
+          "billing@2026-01-01#drift"
+        ],
+        "chosen": "ingress@2026-01-01#dns",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.604917030315846,
+        "total_ms": 806.3798760413192,
+        "input_tokens": 428,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-18",
+          "group": "paraphrase",
+          "question": "The catalog refresh failed halfway through. Is it safe to point customer reads at the replacement yet?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#reindex"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#reindex",
+          "database@2026-06-01#replica",
+          "storage@2026-01-01#restore",
+          "storage@2026-01-01#replication",
+          "payments@2026-06-01#webhook"
+        ],
+        "chosen": "search@2026-01-01#reindex",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.398583037778735,
+        "total_ms": 890.7280410639942,
+        "input_tokens": 408,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-19",
+          "group": "contrast",
+          "question": "Our popular product keyword suddenly returns nothing. How can I isolate inventory filtering?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#empty"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#empty",
+          "search@2026-01-01#slow",
+          "storage@2026-01-01#restore",
+          "reports@2026-01-01#late",
+          "notifications@2026-01-01#bounce"
+        ],
+        "chosen": "search@2026-01-01#empty",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.551958991214633,
+        "total_ms": 976.4875010005198,
+        "input_tokens": 407,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-20",
+          "group": "contrast",
+          "question": "One catalog partition is responsible for the slowness. Should we redistribute it while processors are saturated?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#slow"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#slow",
+          "search@2026-01-01#reindex",
+          "observability@2026-01-01#gap",
+          "reports@2026-01-01#data",
+          "cache@2026-01-01#latency"
+        ],
+        "chosen": "search@2026-01-01#slow",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.191832966171205,
+        "total_ms": 799.0719999652356,
+        "input_tokens": 429,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-21",
+          "group": "exact",
+          "question": "EXPORT_FS_FULL: which files are eligible for removal, and how many workers should resume?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#disk"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#lease",
+          "workers@2026-01-01#memory",
+          "reports@2026-01-01#totals",
+          "database@2026-06-01#pool"
+        ],
+        "chosen": "workers@2026-01-01#disk",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.5470830043777823,
+        "total_ms": 488.7710830080323,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-22",
+          "group": "paraphrase",
+          "question": "Generating a large export keeps exhausting RAM. How do we limit the amount held at once?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#memory"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory",
+          "storage@2026-01-01#uploads",
+          "cache@2026-01-01#eviction",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "workers@2026-01-01#memory",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.4405830083414912,
+        "total_ms": 961.6499160183594,
+        "input_tokens": 414,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-23",
+          "group": "contrast",
+          "question": "A timed-out background export may have finished without acknowledgement. What proves we shouldn't put it back on the queue?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#lease"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory",
+          "checkout@2026-06-01#dead-letter",
+          "workers@2026-01-01#lease",
+          "storage@2026-01-01#uploads"
+        ],
+        "chosen": "workers@2026-01-01#lease",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.6424579923041165,
+        "total_ms": 1064.5267910440452,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-24",
+          "group": "paraphrase",
+          "question": "A customer's invoice is higher than our books. What should happen before the comparison continues?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#drift"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#drift",
+          "billing@2026-01-01#feed",
+          "checkout@2026-06-01#duplicates",
+          "checkout@2026-06-01#dead-letter",
+          "storage@2026-01-01#replication"
+        ],
+        "chosen": "billing@2026-01-01#drift",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.3685420057736337,
+        "total_ms": 790.3688339865766,
+        "input_tokens": 419,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-25",
+          "group": "paraphrase",
+          "question": "Yesterday's settlement batch never ran. What must pass before we start the actual make-up job?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#schedule"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#schedule",
+          "billing@2026-01-01#feed",
+          "workers@2026-01-01#lease",
+          "workers@2026-01-01#memory",
+          "checkout@2026-06-01#dead-letter"
+        ],
+        "chosen": "billing@2026-01-01#schedule",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 26.90225001424551,
+        "total_ms": 902.6399999856949,
+        "input_tokens": 423,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-26",
+          "group": "exact",
+          "question": "The daily bank feed hasn't arrived at 08:00 UTC. Can we mark the previous balances final?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#feed"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#feed",
+          "reports@2026-01-01#data",
+          "billing@2026-01-01#schedule",
+          "reports@2026-01-01#totals",
+          "reports@2026-01-01#late"
+        ],
+        "chosen": "billing@2026-01-01#feed",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 5.349083978217095,
+        "total_ms": 781.7361250054091,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-27",
+          "group": "paraphrase",
+          "question": "One marketing send is generating lots of hard failures. Can we keep account confirmation emails going?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#bounce"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#bounce",
+          "billing@2026-01-01#drift",
+          "payments@2026-06-01#webhook",
+          "billing@2026-01-01#feed",
+          "observability@2026-01-01#gap"
+        ],
+        "chosen": "notifications@2026-01-01#bounce",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.697582975495607,
+        "total_ms": 1054.1246670181863,
+        "input_tokens": 418,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-28",
+          "group": "contrast",
+          "question": "Mobile alerts stopped reaching devices even though the tokens register. Should both platforms fail over?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#push"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#push",
+          "observability@2026-01-01#alerts",
+          "identity@2026-01-01#sso",
+          "deploy@2026-06-01#config",
+          "payments@2026-06-01#timeout"
+        ],
+        "chosen": "notifications@2026-01-01#push",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.668416989967227,
+        "total_ms": 827.4458340019919,
+        "input_tokens": 428,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-29",
+          "group": "paraphrase",
+          "question": "The phone carrier is still sending delayed delivery confirmations. Do we resend the messages?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#sms"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#sms",
+          "payments@2026-06-01#webhook",
+          "notifications@2026-01-01#push",
+          "notifications@2026-01-01#bounce",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": "notifications@2026-01-01#sms",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.7192500312812626,
+        "total_ms": 661.4250840502791,
+        "input_tokens": 398,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-30",
+          "group": "paraphrase",
+          "question": "Telemetry disappeared only in one availability zone. What timestamp should I capture before restarting a collector?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#gap"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#gap",
+          "reports@2026-01-01#data",
+          "reports@2026-01-01#late",
+          "checkout@2026-06-01#backlog",
+          "search@2026-01-01#slow"
+        ],
+        "chosen": "observability@2026-01-01#gap",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.5208750050514936,
+        "total_ms": 821.2053329916671,
+        "input_tokens": 427,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-31",
+          "group": "exact",
+          "question": "Only edge spans are present. Which header should I check across the service boundary?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#trace"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#trace",
+          "ingress@2026-01-01#dns",
+          "ingress@2026-01-01#tls",
+          "notifications@2026-01-01#push",
+          "ingress@2026-01-01#errors"
+        ],
+        "chosen": "observability@2026-01-01#trace",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.4787919614464045,
+        "total_ms": 1005.3225419833325,
+        "input_tokens": 421,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-32",
+          "group": "paraphrase",
+          "question": "One outage woke up several teams with copies of the same alert. When is silencing appropriate?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#alerts"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#alerts",
+          "checkout@2026-06-01#duplicates",
+          "identity@2026-01-01#session",
+          "notifications@2026-01-01#sms",
+          "storage@2026-01-01#replication"
+        ],
+        "chosen": "observability@2026-01-01#alerts",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.4762920113280416,
+        "total_ms": 754.0684170089662,
+        "input_tokens": 412,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-33",
+          "group": "version",
+          "question": "How far above stable does error rate need to rise before I pull all canary traffic in May?",
+          "as_of": "2026-05-11",
+          "relevant": [
+            "deploy@2026-01-01#canary"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-01-01#canary",
+          "ingress@2026-01-01#errors",
+          "database@2026-01-01#replica",
+          "observability@2026-01-01#trace",
+          "checkout@2026-01-01#backlog"
+        ],
+        "chosen": "deploy@2026-01-01#canary",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.48212500102818,
+        "total_ms": 649.1364169633016,
+        "input_tokens": 420,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-34",
+          "group": "paraphrase",
+          "question": "A database change couldn't acquire its lock. When do I attempt it again?",
+          "as_of": null,
+          "relevant": [
+            "deploy@2026-06-01#migration"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#migration",
+          "payments@2026-06-01#timeout",
+          "cache@2026-01-01#stale",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "deploy@2026-06-01#migration",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.361125010997057,
+        "total_ms": 1005.4927910678089,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-35",
+          "group": "exact",
+          "question": "Who approves reapplying the manifest when live configuration drifts?",
+          "as_of": null,
+          "relevant": [
+            "deploy@2026-06-01#config"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-06-01#config",
+          "workers@2026-01-01#lease",
+          "storage@2026-01-01#restore",
+          "ingress@2026-01-01#tls",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": "deploy@2026-06-01#config",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.5024169483222067,
+        "total_ms": 1003.5682079615071,
+        "input_tokens": 405,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-36",
+          "group": "contrast",
+          "question": "Can I terminate an upload that is stalled but still owned by an active client?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#uploads"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#lease",
+          "notifications@2026-01-01#push",
+          "storage@2026-01-01#replication",
+          "payments@2026-06-01#webhook"
+        ],
+        "chosen": "storage@2026-01-01#uploads",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 5.961334041785449,
+        "total_ms": 671.2673760484904,
+        "input_tokens": 412,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-37",
+          "group": "paraphrase",
+          "question": "Our backup object location is running behind. Where should downloads go in the meantime?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#replication"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#replication",
+          "storage@2026-01-01#restore",
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#lease",
+          "notifications@2026-01-01#push"
+        ],
+        "chosen": "storage@2026-01-01#replication",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.3877919777296484,
+        "total_ms": 764.1373749356717,
+        "input_tokens": 410,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-38",
+          "group": "exact",
+          "question": "What do I compare the checksum to before promoting an archived object that we restored?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#restore"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#restore",
+          "storage@2026-01-01#replication",
+          "workers@2026-01-01#lease",
+          "observability@2026-01-01#trace",
+          "billing@2026-01-01#drift"
+        ],
+        "chosen": "storage@2026-01-01#restore",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.418374981265515,
+        "total_ms": 658.4314999636263,
+        "input_tokens": 409,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-39",
+          "group": "exact",
+          "question": "After SSO signing key rotation, which account verifies that the metadata refresh worked?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#sso"
+          ]
+        },
+        "rankings": [
+          "identity@2026-01-01#sso",
+          "cache@2026-01-01#stale",
+          "identity@2026-01-01#session",
+          "payments@2026-06-01#timeout",
+          "cache@2026-01-01#eviction"
+        ],
+        "chosen": "identity@2026-01-01#sso",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.020625026896596,
+        "total_ms": 1096.941500029061,
+        "input_tokens": 432,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-40",
+          "group": "exact",
+          "question": "For a stuck group provisioning cursor, how long without progress triggers a connector restart?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#scim"
+          ]
+        },
+        "rankings": [
+          "identity@2026-01-01#scim",
+          "database@2026-06-01#pool",
+          "payments@2026-06-01#rate-limit",
+          "storage@2026-01-01#uploads",
+          "deploy@2026-06-01#canary"
+        ],
+        "chosen": "identity@2026-01-01#scim",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.541832964401692,
+        "total_ms": 827.7619580039755,
+        "input_tokens": 430,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-41",
+          "group": "contrast",
+          "question": "When lots of users get logged out, what condition justifies restoring the former session lifetime?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#session"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "identity@2026-01-01#session",
+          "cache@2026-01-01#stale",
+          "cache@2026-01-01#latency",
+          "storage@2026-01-01#restore"
+        ],
+        "chosen": "identity@2026-01-01#session",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.9450410404242575,
+        "total_ms": 659.4818740268238,
+        "input_tokens": 419,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-42",
+          "group": "contrast",
+          "question": "One input partition was missing from the posted daily report. What must pass before it goes out again?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#data"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#data",
+          "reports@2026-01-01#totals",
+          "billing@2026-01-01#feed",
+          "reports@2026-01-01#late",
+          "observability@2026-01-01#gap"
+        ],
+        "chosen": "reports@2026-01-01#data",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.931000013835728,
+        "total_ms": 836.1535830190405,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-43",
+          "group": "paraphrase",
+          "question": "The dashboard and the export use different cutoffs. Which figures are authoritative for accounting sign-off?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#totals"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#totals",
+          "identity@2026-01-01#session",
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "reports@2026-01-01#totals",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 4.4774580164812505,
+        "total_ms": 982.3575000045821,
+        "input_tokens": 418,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-44",
+          "group": "out-of-scope",
+          "question": "Where do I request a new company laptop?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "ingress@2026-01-01#tls",
+          "reports@2026-01-01#late",
+          "payments@2026-06-01#rate-limit",
+          "payments@2026-06-01#webhook",
+          "search@2026-01-01#reindex"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.4087090170942247,
+        "total_ms": 1054.1332510183565,
+        "input_tokens": 409,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-45",
+          "group": "out-of-scope",
+          "question": "Does the handbook cover booking a meeting room in Milan?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "billing@2026-01-01#schedule",
+          "checkout@2026-06-01#duplicates",
+          "observability@2026-01-01#alerts",
+          "search@2026-01-01#reindex",
+          "identity@2026-01-01#session"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.227790992241353,
+        "total_ms": 1071.9059580005705,
+        "input_tokens": 414,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-46",
+          "group": "near-miss",
+          "question": "What is the escalation phone number for provider HTTP 429?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#rate-limit",
+          "payments@2026-06-01#webhook",
+          "payments@2026-06-01#timeout",
+          "notifications@2026-01-01#push",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.8992080371826887,
+        "total_ms": 931.4896660507657,
+        "input_tokens": 420,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-47",
+          "group": "near-miss",
+          "question": "Which command changes Redis maxmemory to 16 GiB?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "workers@2026-01-01#memory",
+          "deploy@2026-06-01#canary",
+          "payments@2026-06-01#rate-limit"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 5.226582987233996,
+        "total_ms": 1226.2979169609025,
+        "input_tokens": 423,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-48",
+          "group": "near-miss",
+          "question": "What is the password rotation schedule for the database replica?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "database@2026-06-01#replica",
+          "identity@2026-01-01#sso",
+          "checkout@2026-06-01#backlog",
+          "identity@2026-01-01#scim",
+          "database@2026-06-01#pool"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.2132500200532377,
+        "total_ms": 808.9335830300115,
+        "input_tokens": 430,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-49",
+          "group": "near-miss",
+          "question": "What is the DNS resolver's IP address in the staging zone?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "ingress@2026-01-01#dns",
+          "observability@2026-01-01#gap",
+          "search@2026-01-01#reindex",
+          "ingress@2026-01-01#tls",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 3.4198329667560756,
+        "total_ms": 804.3708329787478,
+        "input_tokens": 419,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-50",
+          "group": "near-miss",
+          "question": "What is the webhook signing secret used by the payment provider?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#webhook",
+          "identity@2026-01-01#sso",
+          "payments@2026-06-01#rate-limit",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 4.60437498986721,
+        "total_ms": 1171.862291987054,
+        "input_tokens": 429,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-51",
+          "group": "near-miss",
+          "question": "How large is the object-store multipart upload size limit in GiB?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "storage@2026-01-01#replication",
+          "workers@2026-01-01#memory",
+          "storage@2026-01-01#restore",
+          "cache@2026-01-01#eviction"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 4.339958017226309,
+        "total_ms": 1177.7171670109965,
+        "input_tokens": 407,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-52",
+          "group": "version",
+          "question": "What was the TLS certificate replacement procedure on December 12, 2025?",
+          "as_of": "2025-12-12",
+          "relevant": []
+        },
+        "rankings": [],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.002500019036233425,
+        "total_ms": 0.002625049091875553,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "case": {
+          "id": "holdout-53",
+          "group": "paraphrase",
+          "question": "Which report banner is required when inventory was delayed?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#late"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#late",
+          "reports@2026-01-01#data",
+          "payments@2026-06-01#webhook",
+          "reports@2026-01-01#totals",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": "reports@2026-01-01#late",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 3.9169160299934447,
+        "total_ms": 653.5332910716534,
+        "input_tokens": 407,
+        "output_tokens": 7
+      }
+    ],
+    "rerank": [
+      {
+        "case": {
+          "id": "holdout-01",
+          "group": "exact",
+          "question": "Checkout completion ledger already contains this checkout ID. Should we replay the payment on redelivery?",
+          "as_of": null,
+          "relevant": [
+            "checkout@2026-06-01#duplicates"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#duplicates",
+          "payments@2026-06-01#webhook",
+          "checkout@2026-06-01#dead-letter",
+          "payments@2026-06-01#timeout",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": "checkout@2026-06-01#duplicates",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 71.33875001454726,
+        "total_ms": 701.1474160244688,
+        "input_tokens": 414,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-02",
+          "group": "contrast",
+          "question": "The dead-letter failure is fixed. How should I verify redrive before releasing all messages?",
+          "as_of": null,
+          "relevant": [
+            "checkout@2026-06-01#dead-letter"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#dead-letter",
+          "notifications@2026-01-01#bounce",
+          "observability@2026-01-01#gap",
+          "identity@2026-01-01#sso",
+          "storage@2026-01-01#restore"
+        ],
+        "chosen": "checkout@2026-06-01#dead-letter",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 82.79275003587827,
+        "total_ms": 804.1699170717038,
+        "input_tokens": 417,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-03",
+          "group": "version",
+          "question": "Oldest checkout message has been 110 seconds old for five minutes. What does the September procedure say?",
+          "as_of": "2026-09-08",
+          "relevant": [
+            "checkout@2026-06-01#backlog"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#backlog",
+          "database@2026-06-01#replica",
+          "checkout@2026-06-01#dead-letter",
+          "checkout@2026-06-01#duplicates",
+          "database@2026-06-01#pool"
+        ],
+        "chosen": "checkout@2026-06-01#backlog",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 71.33950002025813,
+        "total_ms": 881.4501250162721,
+        "input_tokens": 428,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-04",
+          "group": "version",
+          "question": "On March 3, what wait threshold and replica count applied to the checkout backlog?",
+          "as_of": "2026-03-03",
+          "relevant": [
+            "checkout@2026-01-01#backlog"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-01-01#backlog",
+          "database@2026-01-01#replica",
+          "checkout@2026-01-01#duplicates",
+          "storage@2026-01-01#replication",
+          "identity@2026-01-01#scim"
+        ],
+        "chosen": "checkout@2026-01-01#backlog",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 77.07275002030656,
+        "total_ms": 1046.8626670190133,
+        "input_tokens": 411,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-05",
+          "group": "version",
+          "question": "Billing upstream responds HTTP 429. What concurrency limit is active as of November 2?",
+          "as_of": "2026-11-02",
+          "relevant": [
+            "payments@2026-06-01#rate-limit"
+          ]
+        },
+        "rankings": [
+          "payments@2026-06-01#rate-limit",
+          "ingress@2026-01-01#errors",
+          "storage@2026-01-01#uploads",
+          "billing@2026-01-01#schedule",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": "payments@2026-06-01#rate-limit",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 80.15787496697158,
+        "total_ms": 561.3474999554455,
+        "input_tokens": 439,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-06",
+          "group": "version",
+          "question": "What parallelism did the billing incident guide prescribe for throttling back in February?",
+          "as_of": "2026-02-12",
+          "relevant": [
+            "payments@2026-01-01#rate-limit"
+          ]
+        },
+        "rankings": [
+          "payments@2026-01-01#rate-limit",
+          "billing@2026-01-01#schedule",
+          "billing@2026-01-01#drift",
+          "billing@2026-01-01#feed",
+          "observability@2026-01-01#alerts"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 80.0157500198111,
+        "total_ms": 392.1658330364153,
+        "input_tokens": 424,
+        "output_tokens": 6
+      },
+      {
+        "case": {
+          "id": "holdout-07",
+          "group": "contrast",
+          "question": "A charge was submitted and the client never got a response. When is another attempt allowed?",
+          "as_of": null,
+          "relevant": [
+            "payments@2026-06-01#timeout"
+          ]
+        },
+        "rankings": [
+          "payments@2026-06-01#timeout",
+          "notifications@2026-01-01#sms",
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#lease",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 68.32687498535961,
+        "total_ms": 948.3372919494286,
+        "input_tokens": 413,
+        "output_tokens": 6
+      },
+      {
+        "case": {
+          "id": "holdout-08",
+          "group": "paraphrase",
+          "question": "The payment partner says it sent confirmations but we didn't see them. Which deliveries can we play back?",
+          "as_of": null,
+          "relevant": [
+            "payments@2026-06-01#webhook"
+          ]
+        },
+        "rankings": [
+          "payments@2026-06-01#webhook",
+          "payments@2026-06-01#timeout",
+          "checkout@2026-06-01#duplicates",
+          "notifications@2026-01-01#push",
+          "notifications@2026-01-01#sms"
+        ],
+        "chosen": "payments@2026-06-01#webhook",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 75.58275002520531,
+        "total_ms": 1030.3187920362689,
+        "input_tokens": 410,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-09",
+          "group": "exact",
+          "question": "Every Postgres connection is taken. May I kill the holder of a long transaction myself?",
+          "as_of": null,
+          "relevant": [
+            "database@2026-06-01#pool"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#migration",
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#rate-limit",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": "database@2026-06-01#pool",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 81.31533401319757,
+        "total_ms": 733.4205010556616,
+        "input_tokens": 431,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-10",
+          "group": "version",
+          "question": "On June 1, what database delay first calls for moving order status traffic?",
+          "as_of": "2026-06-01",
+          "relevant": [
+            "database@2026-06-01#replica"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#replica",
+          "database@2026-06-01#pool",
+          "payments@2026-06-01#webhook",
+          "database@2026-06-01#storage",
+          "deploy@2026-06-01#migration"
+        ],
+        "chosen": "database@2026-06-01#replica",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 80.04758303286508,
+        "total_ms": 639.5718330168165,
+        "input_tokens": 411,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-11",
+          "group": "contrast",
+          "question": "Database volume reads 85%. Which two things should I inspect before increasing space?",
+          "as_of": null,
+          "relevant": [
+            "database@2026-06-01#storage"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#storage",
+          "database@2026-06-01#replica",
+          "ingress@2026-01-01#dns",
+          "database@2026-06-01#pool",
+          "notifications@2026-01-01#bounce"
+        ],
+        "chosen": "database@2026-06-01#storage",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 63.65562498103827,
+        "total_ms": 697.6200419594534,
+        "input_tokens": 416,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-12",
+          "group": "exact",
+          "question": "Which flag should I disable when the biggest Redis keys are expanded session objects?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#eviction"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "cache@2026-01-01#stale",
+          "database@2026-06-01#storage",
+          "search@2026-01-01#empty"
+        ],
+        "chosen": "cache@2026-01-01#eviction",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 74.04300000052899,
+        "total_ms": 1041.3948339992203,
+        "input_tokens": 417,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-13",
+          "group": "exact",
+          "question": "Redis SLOWLOG after release: how do I distinguish execution latency from pool contention?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#latency"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#latency",
+          "cache@2026-01-01#eviction",
+          "search@2026-01-01#slow",
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#config"
+        ],
+        "chosen": "cache@2026-01-01#latency",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 79.67850001296028,
+        "total_ms": 723.4847080544569,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-14",
+          "group": "paraphrase",
+          "question": "A customer edited their profile, yet reads still show the old value. How narrowly should I invalidate?",
+          "as_of": null,
+          "relevant": [
+            "cache@2026-01-01#stale"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#stale",
+          "search@2026-01-01#empty",
+          "search@2026-01-01#slow",
+          "storage@2026-01-01#restore",
+          "database@2026-06-01#replica"
+        ],
+        "chosen": "cache@2026-01-01#stale",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 92.24958304548636,
+        "total_ms": 831.6615000367165,
+        "input_tokens": 418,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-15",
+          "group": "paraphrase",
+          "question": "The website's edge cert was rotated. Where should I verify the new expiration date?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#tls"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#tls",
+          "ingress@2026-01-01#dns",
+          "identity@2026-01-01#sso",
+          "ingress@2026-01-01#errors",
+          "storage@2026-01-01#uploads"
+        ],
+        "chosen": "ingress@2026-01-01#tls",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 72.82312499592081,
+        "total_ms": 870.3062499989755,
+        "input_tokens": 435,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-16",
+          "group": "exact",
+          "question": "After rollout, upstream connect failures and gateway 502s climb as ready endpoints disappear. Where should traffic go?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#errors"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#errors",
+          "deploy@2026-06-01#migration",
+          "deploy@2026-06-01#canary",
+          "deploy@2026-06-01#config",
+          "storage@2026-01-01#uploads"
+        ],
+        "chosen": "ingress@2026-01-01#errors",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 80.82895795814693,
+        "total_ms": 1131.623373948969,
+        "input_tokens": 433,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-17",
+          "group": "paraphrase",
+          "question": "Names resolve sporadically. Under what scope of impact does the network team need a page?",
+          "as_of": null,
+          "relevant": [
+            "ingress@2026-01-01#dns"
+          ]
+        },
+        "rankings": [
+          "ingress@2026-01-01#dns",
+          "observability@2026-01-01#alerts",
+          "billing@2026-01-01#schedule",
+          "identity@2026-01-01#session",
+          "billing@2026-01-01#feed"
+        ],
+        "chosen": "ingress@2026-01-01#dns",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 72.59533304022625,
+        "total_ms": 715.4313330538571,
+        "input_tokens": 429,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-18",
+          "group": "paraphrase",
+          "question": "The catalog refresh failed halfway through. Is it safe to point customer reads at the replacement yet?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#reindex"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#reindex",
+          "storage@2026-01-01#restore",
+          "search@2026-01-01#empty",
+          "cache@2026-01-01#stale",
+          "search@2026-01-01#slow"
+        ],
+        "chosen": "search@2026-01-01#reindex",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 79.10574995912611,
+        "total_ms": 874.7859579743817,
+        "input_tokens": 421,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-19",
+          "group": "contrast",
+          "question": "Our popular product keyword suddenly returns nothing. How can I isolate inventory filtering?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#empty"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#empty",
+          "storage@2026-01-01#restore",
+          "reports@2026-01-01#late",
+          "notifications@2026-01-01#bounce",
+          "payments@2026-06-01#timeout"
+        ],
+        "chosen": "search@2026-01-01#empty",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 81.15237503079697,
+        "total_ms": 804.4486250146292,
+        "input_tokens": 409,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-20",
+          "group": "contrast",
+          "question": "One catalog partition is responsible for the slowness. Should we redistribute it while processors are saturated?",
+          "as_of": null,
+          "relevant": [
+            "search@2026-01-01#slow"
+          ]
+        },
+        "rankings": [
+          "search@2026-01-01#slow",
+          "cache@2026-01-01#latency",
+          "reports@2026-01-01#data",
+          "search@2026-01-01#reindex",
+          "observability@2026-01-01#gap"
+        ],
+        "chosen": "search@2026-01-01#slow",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 93.07562495814636,
+        "total_ms": 1132.124957977794,
+        "input_tokens": 429,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-21",
+          "group": "exact",
+          "question": "EXPORT_FS_FULL: which files are eligible for removal, and how many workers should resume?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#disk"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#lease",
+          "workers@2026-01-01#memory",
+          "checkout@2026-06-01#backlog",
+          "reports@2026-01-01#totals"
+        ],
+        "chosen": "workers@2026-01-01#disk",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 78.79029196919873,
+        "total_ms": 552.668874966912,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-22",
+          "group": "paraphrase",
+          "question": "Generating a large export keeps exhausting RAM. How do we limit the amount held at once?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#memory"
+          ]
+        },
+        "rankings": [
+          "workers@2026-01-01#memory",
+          "workers@2026-01-01#disk",
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#lease",
+          "checkout@2026-06-01#backlog"
+        ],
+        "chosen": "workers@2026-01-01#memory",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 78.45670799724758,
+        "total_ms": 565.3089999686927,
+        "input_tokens": 427,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-23",
+          "group": "contrast",
+          "question": "A timed-out background export may have finished without acknowledgement. What proves we shouldn't put it back on the queue?",
+          "as_of": null,
+          "relevant": [
+            "workers@2026-01-01#lease"
+          ]
+        },
+        "rankings": [
+          "checkout@2026-06-01#duplicates",
+          "workers@2026-01-01#lease",
+          "checkout@2026-06-01#dead-letter",
+          "checkout@2026-06-01#backlog",
+          "workers@2026-01-01#disk"
+        ],
+        "chosen": "workers@2026-01-01#lease",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 279.27112503675744,
+        "total_ms": 1270.2507500653155,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-24",
+          "group": "paraphrase",
+          "question": "A customer's invoice is higher than our books. What should happen before the comparison continues?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#drift"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#drift",
+          "payments@2026-06-01#webhook",
+          "storage@2026-01-01#replication",
+          "billing@2026-01-01#schedule",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "billing@2026-01-01#drift",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 207.2681249701418,
+        "total_ms": 1277.116457989905,
+        "input_tokens": 410,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-25",
+          "group": "paraphrase",
+          "question": "Yesterday's settlement batch never ran. What must pass before we start the actual make-up job?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#schedule"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#schedule",
+          "billing@2026-01-01#feed",
+          "workers@2026-01-01#lease",
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory"
+        ],
+        "chosen": "billing@2026-01-01#schedule",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 118.69179201312363,
+        "total_ms": 641.1307079833932,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-26",
+          "group": "exact",
+          "question": "The daily bank feed hasn't arrived at 08:00 UTC. Can we mark the previous balances final?",
+          "as_of": null,
+          "relevant": [
+            "billing@2026-01-01#feed"
+          ]
+        },
+        "rankings": [
+          "billing@2026-01-01#feed",
+          "reports@2026-01-01#data",
+          "reports@2026-01-01#totals",
+          "billing@2026-01-01#schedule",
+          "reports@2026-01-01#late"
+        ],
+        "chosen": "billing@2026-01-01#feed",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 61.27412500791252,
+        "total_ms": 754.2680000187829,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-27",
+          "group": "paraphrase",
+          "question": "One marketing send is generating lots of hard failures. Can we keep account confirmation emails going?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#bounce"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#bounce",
+          "checkout@2026-06-01#dead-letter",
+          "payments@2026-06-01#webhook",
+          "notifications@2026-01-01#sms",
+          "observability@2026-01-01#gap"
+        ],
+        "chosen": "notifications@2026-01-01#bounce",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 116.60541698802263,
+        "total_ms": 896.4901670115069,
+        "input_tokens": 403,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-28",
+          "group": "contrast",
+          "question": "Mobile alerts stopped reaching devices even though the tokens register. Should both platforms fail over?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#push"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#push",
+          "identity@2026-01-01#sso",
+          "ingress@2026-01-01#errors",
+          "notifications@2026-01-01#bounce",
+          "payments@2026-06-01#webhook"
+        ],
+        "chosen": "notifications@2026-01-01#push",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 94.59200000856072,
+        "total_ms": 1160.6480419868603,
+        "input_tokens": 426,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-29",
+          "group": "paraphrase",
+          "question": "The phone carrier is still sending delayed delivery confirmations. Do we resend the messages?",
+          "as_of": null,
+          "relevant": [
+            "notifications@2026-01-01#sms"
+          ]
+        },
+        "rankings": [
+          "notifications@2026-01-01#sms",
+          "payments@2026-06-01#webhook",
+          "notifications@2026-01-01#push",
+          "reports@2026-01-01#late",
+          "notifications@2026-01-01#bounce"
+        ],
+        "chosen": "notifications@2026-01-01#sms",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 68.70058400090784,
+        "total_ms": 550.2058760030195,
+        "input_tokens": 400,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-30",
+          "group": "paraphrase",
+          "question": "Telemetry disappeared only in one availability zone. What timestamp should I capture before restarting a collector?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#gap"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#gap",
+          "reports@2026-01-01#late",
+          "search@2026-01-01#empty",
+          "cache@2026-01-01#stale",
+          "reports@2026-01-01#data"
+        ],
+        "chosen": "observability@2026-01-01#gap",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 66.28454203018919,
+        "total_ms": 808.8493749964982,
+        "input_tokens": 425,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-31",
+          "group": "exact",
+          "question": "Only edge spans are present. Which header should I check across the service boundary?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#trace"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#trace",
+          "ingress@2026-01-01#dns",
+          "ingress@2026-01-01#errors",
+          "ingress@2026-01-01#tls",
+          "observability@2026-01-01#gap"
+        ],
+        "chosen": "observability@2026-01-01#trace",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 58.69045795407146,
+        "total_ms": 716.4896659669466,
+        "input_tokens": 424,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-32",
+          "group": "paraphrase",
+          "question": "One outage woke up several teams with copies of the same alert. When is silencing appropriate?",
+          "as_of": null,
+          "relevant": [
+            "observability@2026-01-01#alerts"
+          ]
+        },
+        "rankings": [
+          "observability@2026-01-01#alerts",
+          "checkout@2026-06-01#duplicates",
+          "notifications@2026-01-01#sms",
+          "reports@2026-01-01#data",
+          "notifications@2026-01-01#bounce"
+        ],
+        "chosen": "observability@2026-01-01#alerts",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 96.40300000319257,
+        "total_ms": 1111.5206659887917,
+        "input_tokens": 406,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-33",
+          "group": "version",
+          "question": "How far above stable does error rate need to rise before I pull all canary traffic in May?",
+          "as_of": "2026-05-11",
+          "relevant": [
+            "deploy@2026-01-01#canary"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-01-01#canary",
+          "database@2026-01-01#replica",
+          "ingress@2026-01-01#errors",
+          "checkout@2026-01-01#backlog",
+          "observability@2026-01-01#trace"
+        ],
+        "chosen": "deploy@2026-01-01#canary",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 98.85416697943583,
+        "total_ms": 842.1739589539357,
+        "input_tokens": 420,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-34",
+          "group": "paraphrase",
+          "question": "A database change couldn't acquire its lock. When do I attempt it again?",
+          "as_of": null,
+          "relevant": [
+            "deploy@2026-06-01#migration"
+          ]
+        },
+        "rankings": [
+          "database@2026-06-01#pool",
+          "deploy@2026-06-01#migration",
+          "payments@2026-06-01#timeout",
+          "database@2026-06-01#storage",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": "deploy@2026-06-01#migration",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 65.9038340090774,
+        "total_ms": 568.1512500159442,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-35",
+          "group": "exact",
+          "question": "Who approves reapplying the manifest when live configuration drifts?",
+          "as_of": null,
+          "relevant": [
+            "deploy@2026-06-01#config"
+          ]
+        },
+        "rankings": [
+          "deploy@2026-06-01#config",
+          "identity@2026-01-01#session",
+          "workers@2026-01-01#lease",
+          "storage@2026-01-01#restore",
+          "ingress@2026-01-01#tls"
+        ],
+        "chosen": "deploy@2026-06-01#config",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 73.63991701276973,
+        "total_ms": 828.893291996792,
+        "input_tokens": 405,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-36",
+          "group": "contrast",
+          "question": "Can I terminate an upload that is stalled but still owned by an active client?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#uploads"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#lease",
+          "database@2026-06-01#pool",
+          "notifications@2026-01-01#push",
+          "deploy@2026-06-01#config"
+        ],
+        "chosen": "storage@2026-01-01#uploads",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 124.17625001398847,
+        "total_ms": 1105.0167080247775,
+        "input_tokens": 421,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-37",
+          "group": "paraphrase",
+          "question": "Our backup object location is running behind. Where should downloads go in the meantime?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#replication"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#replication",
+          "storage@2026-01-01#uploads",
+          "storage@2026-01-01#restore",
+          "notifications@2026-01-01#push",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": "storage@2026-01-01#replication",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 78.81500001531094,
+        "total_ms": 849.0780830616131,
+        "input_tokens": 410,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-38",
+          "group": "exact",
+          "question": "What do I compare the checksum to before promoting an archived object that we restored?",
+          "as_of": null,
+          "relevant": [
+            "storage@2026-01-01#restore"
+          ]
+        },
+        "rankings": [
+          "storage@2026-01-01#restore",
+          "observability@2026-01-01#trace",
+          "storage@2026-01-01#replication",
+          "checkout@2026-06-01#dead-letter",
+          "workers@2026-01-01#lease"
+        ],
+        "chosen": "storage@2026-01-01#restore",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 89.32374999858439,
+        "total_ms": 842.7108339965343,
+        "input_tokens": 405,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-39",
+          "group": "exact",
+          "question": "After SSO signing key rotation, which account verifies that the metadata refresh worked?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#sso"
+          ]
+        },
+        "rankings": [
+          "identity@2026-01-01#sso",
+          "cache@2026-01-01#stale",
+          "payments@2026-06-01#timeout",
+          "storage@2026-01-01#restore",
+          "billing@2026-01-01#drift"
+        ],
+        "chosen": "identity@2026-01-01#sso",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 90.7552499556914,
+        "total_ms": 768.5274999821559,
+        "input_tokens": 427,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-40",
+          "group": "exact",
+          "question": "For a stuck group provisioning cursor, how long without progress triggers a connector restart?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#scim"
+          ]
+        },
+        "rankings": [
+          "identity@2026-01-01#scim",
+          "payments@2026-06-01#rate-limit",
+          "storage@2026-01-01#uploads",
+          "checkout@2026-06-01#backlog",
+          "database@2026-06-01#pool"
+        ],
+        "chosen": "identity@2026-01-01#scim",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 95.52095795515925,
+        "total_ms": 1169.6361659560353,
+        "input_tokens": 435,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-41",
+          "group": "contrast",
+          "question": "When lots of users get logged out, what condition justifies restoring the former session lifetime?",
+          "as_of": null,
+          "relevant": [
+            "identity@2026-01-01#session"
+          ]
+        },
+        "rankings": [
+          "cache@2026-01-01#stale",
+          "identity@2026-01-01#session",
+          "storage@2026-01-01#restore",
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency"
+        ],
+        "chosen": "identity@2026-01-01#session",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 97.20441699028015,
+        "total_ms": 759.7364999819547,
+        "input_tokens": 419,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-42",
+          "group": "contrast",
+          "question": "One input partition was missing from the posted daily report. What must pass before it goes out again?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#data"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#data",
+          "reports@2026-01-01#late",
+          "billing@2026-01-01#feed",
+          "observability@2026-01-01#gap",
+          "checkout@2026-06-01#dead-letter"
+        ],
+        "chosen": "reports@2026-01-01#data",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 95.29770899098366,
+        "total_ms": 832.506959035527,
+        "input_tokens": 423,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-43",
+          "group": "paraphrase",
+          "question": "The dashboard and the export use different cutoffs. Which figures are authoritative for accounting sign-off?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#totals"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#totals",
+          "workers@2026-01-01#disk",
+          "workers@2026-01-01#memory",
+          "identity@2026-01-01#session",
+          "reports@2026-01-01#late"
+        ],
+        "chosen": "reports@2026-01-01#totals",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 75.39170898962766,
+        "total_ms": 912.4217509524897,
+        "input_tokens": 422,
+        "output_tokens": 7
+      },
+      {
+        "case": {
+          "id": "holdout-44",
+          "group": "out-of-scope",
+          "question": "Where do I request a new company laptop?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "ingress@2026-01-01#tls",
+          "workers@2026-01-01#disk",
+          "billing@2026-01-01#schedule",
+          "database@2026-06-01#pool"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 89.94062501005828,
+        "total_ms": 1219.256333017256,
+        "input_tokens": 411,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-45",
+          "group": "out-of-scope",
+          "question": "Does the handbook cover booking a meeting room in Milan?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "billing@2026-01-01#schedule",
+          "observability@2026-01-01#alerts",
+          "ingress@2026-01-01#tls",
+          "ingress@2026-01-01#errors",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 161.1959590227343,
+        "total_ms": 1119.429541984573,
+        "input_tokens": 413,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-46",
+          "group": "near-miss",
+          "question": "What is the escalation phone number for provider HTTP 429?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#rate-limit",
+          "ingress@2026-01-01#dns",
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#webhook",
+          "notifications@2026-01-01#push"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 82.22945901798084,
+        "total_ms": 1048.9325010566972,
+        "input_tokens": 422,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-47",
+          "group": "near-miss",
+          "question": "Which command changes Redis maxmemory to 16 GiB?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "cache@2026-01-01#eviction",
+          "cache@2026-01-01#latency",
+          "payments@2026-06-01#rate-limit",
+          "workers@2026-01-01#memory",
+          "database@2026-06-01#storage"
+        ],
+        "chosen": "cache@2026-01-01#eviction",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 72.7757919812575,
+        "total_ms": 905.6669169804081,
+        "input_tokens": 418,
+        "output_tokens": 14
+      },
+      {
+        "case": {
+          "id": "holdout-48",
+          "group": "near-miss",
+          "question": "What is the password rotation schedule for the database replica?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "database@2026-06-01#replica",
+          "database@2026-06-01#storage",
+          "identity@2026-01-01#sso",
+          "storage@2026-01-01#replication",
+          "database@2026-06-01#pool"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 83.24887498747557,
+        "total_ms": 1220.583375019487,
+        "input_tokens": 418,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-49",
+          "group": "near-miss",
+          "question": "What is the DNS resolver's IP address in the staging zone?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "ingress@2026-01-01#dns",
+          "ingress@2026-01-01#errors",
+          "observability@2026-01-01#gap",
+          "ingress@2026-01-01#tls",
+          "deploy@2026-06-01#config"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 71.00445899413899,
+        "total_ms": 1036.6718340083025,
+        "input_tokens": 423,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-50",
+          "group": "near-miss",
+          "question": "What is the webhook signing secret used by the payment provider?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "payments@2026-06-01#webhook",
+          "payments@2026-06-01#timeout",
+          "payments@2026-06-01#rate-limit",
+          "identity@2026-01-01#sso",
+          "checkout@2026-06-01#duplicates"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 82.20895897829905,
+        "total_ms": 936.1897509661503,
+        "input_tokens": 423,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-51",
+          "group": "near-miss",
+          "question": "How large is the object-store multipart upload size limit in GiB?",
+          "as_of": null,
+          "relevant": []
+        },
+        "rankings": [
+          "storage@2026-01-01#uploads",
+          "workers@2026-01-01#memory",
+          "storage@2026-01-01#replication",
+          "cache@2026-01-01#eviction",
+          "storage@2026-01-01#restore"
+        ],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 119.1829580347985,
+        "total_ms": 1026.0277490015142,
+        "input_tokens": 407,
+        "output_tokens": 13
+      },
+      {
+        "case": {
+          "id": "holdout-52",
+          "group": "version",
+          "question": "What was the TLS certificate replacement procedure on December 12, 2025?",
+          "as_of": "2025-12-12",
+          "relevant": []
+        },
+        "rankings": [],
+        "chosen": null,
+        "exact_citation": false,
+        "wrong_version": false,
+        "retrieval_ms": 0.0037499703466892242,
+        "total_ms": 0.02362497616559267,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "case": {
+          "id": "holdout-53",
+          "group": "paraphrase",
+          "question": "Which report banner is required when inventory was delayed?",
+          "as_of": null,
+          "relevant": [
+            "reports@2026-01-01#late"
+          ]
+        },
+        "rankings": [
+          "reports@2026-01-01#late",
+          "payments@2026-06-01#webhook",
+          "storage@2026-01-01#replication",
+          "reports@2026-01-01#data",
+          "notifications@2026-01-01#sms"
+        ],
+        "chosen": "reports@2026-01-01#late",
+        "exact_citation": true,
+        "wrong_version": false,
+        "retrieval_ms": 72.78183300513774,
+        "total_ms": 655.8597079711035,
+        "input_tokens": 396,
+        "output_tokens": 7
+      }
+    ]
+  }
+}

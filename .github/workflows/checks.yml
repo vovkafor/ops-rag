@@ -1,0 +1,49 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      neural:
+        description: Run the four-mode neural benchmark
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m mypy opsrag evals tests
+      - run: node --check web/app.js
+      - run: python -m evals.run --offline --split dev
+      - run: docker build --target offline -t ops-rag-offline .
+      - run: |
+          docker run -d --name ops-rag -p 127.0.0.1:8080:8080 ops-rag-offline
+          curl --retry 10 --retry-connrefused --fail http://127.0.0.1:8080/api/config
+          curl --fail -H 'Content-Type: application/json' http://127.0.0.1:8080/api/ask \
+            -d '{"question":"How do I handle provider HTTP 429?","as_of":"2026-03-01","mode":"bm25"}' \
+            | python -c 'import json,sys; assert json.load(sys.stdin)["runs"]["bm25"]["evidence"]["version"] == "2026-01-01"'
+  neural:
+    if: ${{ inputs.neural == true }}
+    runs-on: ubuntu-latest
+    env:
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - run: pip install -r requirements.txt
+      - run: python -m evals.run --output neural-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ops-rag-neural-report
+          path: neural-report.json

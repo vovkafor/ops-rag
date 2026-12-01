@@ -1,0 +1,461 @@
+[
+  {
+    "id": "holdout-01",
+    "group": "exact",
+    "question": "Checkout completion ledger already contains this checkout ID. Should we replay the payment on redelivery?",
+    "as_of": null,
+    "relevant": [
+      "checkout@2026-06-01#duplicates"
+    ]
+  },
+  {
+    "id": "holdout-02",
+    "group": "contrast",
+    "question": "The dead-letter failure is fixed. How should I verify redrive before releasing all messages?",
+    "as_of": null,
+    "relevant": [
+      "checkout@2026-06-01#dead-letter"
+    ]
+  },
+  {
+    "id": "holdout-03",
+    "group": "version",
+    "question": "Oldest checkout message has been 110 seconds old for five minutes. What does the September procedure say?",
+    "as_of": "2026-09-08",
+    "relevant": [
+      "checkout@2026-06-01#backlog"
+    ]
+  },
+  {
+    "id": "holdout-04",
+    "group": "version",
+    "question": "On March 3, what wait threshold and replica count applied to the checkout backlog?",
+    "as_of": "2026-03-03",
+    "relevant": [
+      "checkout@2026-01-01#backlog"
+    ]
+  },
+  {
+    "id": "holdout-05",
+    "group": "version",
+    "question": "Billing upstream responds HTTP 429. What concurrency limit is active as of November 2?",
+    "as_of": "2026-11-02",
+    "relevant": [
+      "payments@2026-06-01#rate-limit"
+    ]
+  },
+  {
+    "id": "holdout-06",
+    "group": "version",
+    "question": "What parallelism did the billing incident guide prescribe for throttling back in February?",
+    "as_of": "2026-02-12",
+    "relevant": [
+      "payments@2026-01-01#rate-limit"
+    ]
+  },
+  {
+    "id": "holdout-07",
+    "group": "contrast",
+    "question": "A charge was submitted and the client never got a response. When is another attempt allowed?",
+    "as_of": null,
+    "relevant": [
+      "payments@2026-06-01#timeout"
+    ]
+  },
+  {
+    "id": "holdout-08",
+    "group": "paraphrase",
+    "question": "The payment partner says it sent confirmations but we didn't see them. Which deliveries can we play back?",
+    "as_of": null,
+    "relevant": [
+      "payments@2026-06-01#webhook"
+    ]
+  },
+  {
+    "id": "holdout-09",
+    "group": "exact",
+    "question": "Every Postgres connection is taken. May I kill the holder of a long transaction myself?",
+    "as_of": null,
+    "relevant": [
+      "database@2026-06-01#pool"
+    ]
+  },
+  {
+    "id": "holdout-10",
+    "group": "version",
+    "question": "On June 1, what database delay first calls for moving order status traffic?",
+    "as_of": "2026-06-01",
+    "relevant": [
+      "database@2026-06-01#replica"
+    ]
+  },
+  {
+    "id": "holdout-11",
+    "group": "contrast",
+    "question": "Database volume reads 85%. Which two things should I inspect before increasing space?",
+    "as_of": null,
+    "relevant": [
+      "database@2026-06-01#storage"
+    ]
+  },
+  {
+    "id": "holdout-12",
+    "group": "exact",
+    "question": "Which flag should I disable when the biggest Redis keys are expanded session objects?",
+    "as_of": null,
+    "relevant": [
+      "cache@2026-01-01#eviction"
+    ]
+  },
+  {
+    "id": "holdout-13",
+    "group": "exact",
+    "question": "Redis SLOWLOG after release: how do I distinguish execution latency from pool contention?",
+    "as_of": null,
+    "relevant": [
+      "cache@2026-01-01#latency"
+    ]
+  },
+  {
+    "id": "holdout-14",
+    "group": "paraphrase",
+    "question": "A customer edited their profile, yet reads still show the old value. How narrowly should I invalidate?",
+    "as_of": null,
+    "relevant": [
+      "cache@2026-01-01#stale"
+    ]
+  },
+  {
+    "id": "holdout-15",
+    "group": "paraphrase",
+    "question": "The website's edge cert was rotated. Where should I verify the new expiration date?",
+    "as_of": null,
+    "relevant": [
+      "ingress@2026-01-01#tls"
+    ]
+  },
+  {
+    "id": "holdout-16",
+    "group": "exact",
+    "question": "After rollout, upstream connect failures and gateway 502s climb as ready endpoints disappear. Where should traffic go?",
+    "as_of": null,
+    "relevant": [
+      "ingress@2026-01-01#errors"
+    ]
+  },
+  {
+    "id": "holdout-17",
+    "group": "paraphrase",
+    "question": "Names resolve sporadically. Under what scope of impact does the network team need a page?",
+    "as_of": null,
+    "relevant": [
+      "ingress@2026-01-01#dns"
+    ]
+  },
+  {
+    "id": "holdout-18",
+    "group": "paraphrase",
+    "question": "The catalog refresh failed halfway through. Is it safe to point customer reads at the replacement yet?",
+    "as_of": null,
+    "relevant": [
+      "search@2026-01-01#reindex"
+    ]
+  },
+  {
+    "id": "holdout-19",
+    "group": "contrast",
+    "question": "Our popular product keyword suddenly returns nothing. How can I isolate inventory filtering?",
+    "as_of": null,
+    "relevant": [
+      "search@2026-01-01#empty"
+    ]
+  },
+  {
+    "id": "holdout-20",
+    "group": "contrast",
+    "question": "One catalog partition is responsible for the slowness. Should we redistribute it while processors are saturated?",
+    "as_of": null,
+    "relevant": [
+      "search@2026-01-01#slow"
+    ]
+  },
+  {
+    "id": "holdout-21",
+    "group": "exact",
+    "question": "EXPORT_FS_FULL: which files are eligible for removal, and how many workers should resume?",
+    "as_of": null,
+    "relevant": [
+      "workers@2026-01-01#disk"
+    ]
+  },
+  {
+    "id": "holdout-22",
+    "group": "paraphrase",
+    "question": "Generating a large export keeps exhausting RAM. How do we limit the amount held at once?",
+    "as_of": null,
+    "relevant": [
+      "workers@2026-01-01#memory"
+    ]
+  },
+  {
+    "id": "holdout-23",
+    "group": "contrast",
+    "question": "A timed-out background export may have finished without acknowledgement. What proves we shouldn't put it back on the queue?",
+    "as_of": null,
+    "relevant": [
+      "workers@2026-01-01#lease"
+    ]
+  },
+  {
+    "id": "holdout-24",
+    "group": "paraphrase",
+    "question": "A customer's invoice is higher than our books. What should happen before the comparison continues?",
+    "as_of": null,
+    "relevant": [
+      "billing@2026-01-01#drift"
+    ]
+  },
+  {
+    "id": "holdout-25",
+    "group": "paraphrase",
+    "question": "Yesterday's settlement batch never ran. What must pass before we start the actual make-up job?",
+    "as_of": null,
+    "relevant": [
+      "billing@2026-01-01#schedule"
+    ]
+  },
+  {
+    "id": "holdout-26",
+    "group": "exact",
+    "question": "The daily bank feed hasn't arrived at 08:00 UTC. Can we mark the previous balances final?",
+    "as_of": null,
+    "relevant": [
+      "billing@2026-01-01#feed"
+    ]
+  },
+  {
+    "id": "holdout-27",
+    "group": "paraphrase",
+    "question": "One marketing send is generating lots of hard failures. Can we keep account confirmation emails going?",
+    "as_of": null,
+    "relevant": [
+      "notifications@2026-01-01#bounce"
+    ]
+  },
+  {
+    "id": "holdout-28",
+    "group": "contrast",
+    "question": "Mobile alerts stopped reaching devices even though the tokens register. Should both platforms fail over?",
+    "as_of": null,
+    "relevant": [
+      "notifications@2026-01-01#push"
+    ]
+  },
+  {
+    "id": "holdout-29",
+    "group": "paraphrase",
+    "question": "The phone carrier is still sending delayed delivery confirmations. Do we resend the messages?",
+    "as_of": null,
+    "relevant": [
+      "notifications@2026-01-01#sms"
+    ]
+  },
+  {
+    "id": "holdout-30",
+    "group": "paraphrase",
+    "question": "Telemetry disappeared only in one availability zone. What timestamp should I capture before restarting a collector?",
+    "as_of": null,
+    "relevant": [
+      "observability@2026-01-01#gap"
+    ]
+  },
+  {
+    "id": "holdout-31",
+    "group": "exact",
+    "question": "Only edge spans are present. Which header should I check across the service boundary?",
+    "as_of": null,
+    "relevant": [
+      "observability@2026-01-01#trace"
+    ]
+  },
+  {
+    "id": "holdout-32",
+    "group": "paraphrase",
+    "question": "One outage woke up several teams with copies of the same alert. When is silencing appropriate?",
+    "as_of": null,
+    "relevant": [
+      "observability@2026-01-01#alerts"
+    ]
+  },
+  {
+    "id": "holdout-33",
+    "group": "version",
+    "question": "How far above stable does error rate need to rise before I pull all canary traffic in May?",
+    "as_of": "2026-05-11",
+    "relevant": [
+      "deploy@2026-01-01#canary"
+    ]
+  },
+  {
+    "id": "holdout-34",
+    "group": "paraphrase",
+    "question": "A database change couldn't acquire its lock. When do I attempt it again?",
+    "as_of": null,
+    "relevant": [
+      "deploy@2026-06-01#migration"
+    ]
+  },
+  {
+    "id": "holdout-35",
+    "group": "exact",
+    "question": "Who approves reapplying the manifest when live configuration drifts?",
+    "as_of": null,
+    "relevant": [
+      "deploy@2026-06-01#config"
+    ]
+  },
+  {
+    "id": "holdout-36",
+    "group": "contrast",
+    "question": "Can I terminate an upload that is stalled but still owned by an active client?",
+    "as_of": null,
+    "relevant": [
+      "storage@2026-01-01#uploads"
+    ]
+  },
+  {
+    "id": "holdout-37",
+    "group": "paraphrase",
+    "question": "Our backup object location is running behind. Where should downloads go in the meantime?",
+    "as_of": null,
+    "relevant": [
+      "storage@2026-01-01#replication"
+    ]
+  },
+  {
+    "id": "holdout-38",
+    "group": "exact",
+    "question": "What do I compare the checksum to before promoting an archived object that we restored?",
+    "as_of": null,
+    "relevant": [
+      "storage@2026-01-01#restore"
+    ]
+  },
+  {
+    "id": "holdout-39",
+    "group": "exact",
+    "question": "After SSO signing key rotation, which account verifies that the metadata refresh worked?",
+    "as_of": null,
+    "relevant": [
+      "identity@2026-01-01#sso"
+    ]
+  },
+  {
+    "id": "holdout-40",
+    "group": "exact",
+    "question": "For a stuck group provisioning cursor, how long without progress triggers a connector restart?",
+    "as_of": null,
+    "relevant": [
+      "identity@2026-01-01#scim"
+    ]
+  },
+  {
+    "id": "holdout-41",
+    "group": "contrast",
+    "question": "When lots of users get logged out, what condition justifies restoring the former session lifetime?",
+    "as_of": null,
+    "relevant": [
+      "identity@2026-01-01#session"
+    ]
+  },
+  {
+    "id": "holdout-42",
+    "group": "contrast",
+    "question": "One input partition was missing from the posted daily report. What must pass before it goes out again?",
+    "as_of": null,
+    "relevant": [
+      "reports@2026-01-01#data"
+    ]
+  },
+  {
+    "id": "holdout-43",
+    "group": "paraphrase",
+    "question": "The dashboard and the export use different cutoffs. Which figures are authoritative for accounting sign-off?",
+    "as_of": null,
+    "relevant": [
+      "reports@2026-01-01#totals"
+    ]
+  },
+  {
+    "id": "holdout-44",
+    "group": "out-of-scope",
+    "question": "Where do I request a new company laptop?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "holdout-45",
+    "group": "out-of-scope",
+    "question": "Does the handbook cover booking a meeting room in Milan?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "holdout-46",
+    "group": "near-miss",
+    "question": "What is the escalation phone number for provider HTTP 429?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "holdout-47",
+    "group": "near-miss",
+    "question": "Which command changes Redis maxmemory to 16 GiB?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "holdout-48",
+    "group": "near-miss",
+    "question": "What is the password rotation schedule for the database replica?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "holdout-49",
+    "group": "near-miss",
+    "question": "What is the DNS resolver's IP address in the staging zone?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "holdout-50",
+    "group": "near-miss",
+    "question": "What is the webhook signing secret used by the payment provider?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "holdout-51",
+    "group": "near-miss",
+    "question": "How large is the object-store multipart upload size limit in GiB?",
+    "as_of": null,
+    "relevant": []
+  },
+  {
+    "id": "holdout-52",
+    "group": "version",
+    "question": "What was the TLS certificate replacement procedure on December 12, 2025?",
+    "as_of": "2025-12-12",
+    "relevant": []
+  },
+  {
+    "id": "holdout-53",
+    "group": "paraphrase",
+    "question": "Which report banner is required when inventory was delayed?",
+    "as_of": null,
+    "relevant": [
+      "reports@2026-01-01#late"
+    ]
+  }
+]
