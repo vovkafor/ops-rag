@@ -83,7 +83,12 @@ def handler_for(engine: Engine) -> type[BaseHTTPRequestHandler]:
                 file, content_type = ASSETS[path]
                 self.send(HTTPStatus.OK, content_type, (ROOT / "web" / file).read_bytes())
             elif path == "/api/config":
-                self.json(HTTPStatus.OK, {"modes": engine.search.modes, "reader": engine.reader, "default_mode": engine.default_mode})
+                self.json(HTTPStatus.OK, {
+                    "modes": engine.search.modes,
+                    "reader": engine.reader,
+                    "default_mode": engine.default_mode,
+                    "has_selector": engine.selector is not None,
+                })
             elif path == "/api/benchmark" and REPORT.is_file():
                 self.send(HTTPStatus.OK, "application/json; charset=utf-8", REPORT.read_bytes())
             elif path.startswith("/source/"):

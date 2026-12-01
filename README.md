@@ -1,6 +1,6 @@
 # Ops RAG
 
-Ops RAG is an incident investigation desk for versioned runbooks. Ask a question, change the effective date, and open the exact line behind the answer. Compare four retrieval pipelines on the same annotated questions.
+During an incident, today's runbook can give the wrong answer about what should have happened last month. Ops RAG selects the runbook version for the date you ask about, then shows the exact passage it used. It also compares four ways of finding that passage.
 
 ```mermaid
 flowchart LR
@@ -17,15 +17,24 @@ flowchart LR
     A --> E["Verbatim citation or abstention"]
 ```
 
-![Ops RAG showing a checkout policy, exact citation, and four retrieval modes](docs/screens/desk.png)
+**Try the example on GitHub.** What threshold and worker count apply when the oldest checkout message stays behind for five minutes?
 
-[Historical version screenshot](docs/screens/historical.png) · [Benchmark screenshot](docs/screens/benchmark.png)
+| Date of the incident | What the runbook says | Source |
+| --- | --- | --- |
+| March 3, 2026 | Over 120 seconds: add two workers. | [January revision, line 6](data/runbooks/checkout--2026-01-01.md?plain=1#L6) |
+| June 1, 2026 | Over 90 seconds: pause bulk imports and add one worker. | [June revision, line 6](data/runbooks/checkout--2026-06-01.md?plain=1#L6) |
+
+![The local LLM configuration showing a checkout policy, exact citation, and four retrieval modes](docs/screens/desk.png)
+
+[Historical view](docs/screens/historical.png) · [Measured results](#measured-results) · [CI runs](https://github.com/vovkafor/ops-rag/actions)
 
 ## Run the workbench
 
-For the fastest walkthrough, use Python 3.11+ and open [localhost:8080](http://127.0.0.1:8080). This mode provides live BM25 search and the recorded four-mode benchmark.
+With Python 3.11+, the offline demo runs live BM25 search and shows the recorded four-mode benchmark. It needs no packages or models. Open [localhost:8080](http://127.0.0.1:8080) after starting it.
 
 ```sh
+git clone https://github.com/vovkafor/ops-rag.git
+cd ops-rag
 python3 -m opsrag --offline serve
 ```
 
@@ -44,8 +53,8 @@ An optional local LLM selects evidence from the top five passages. The app valid
 
 1. In **Investigation desk**, choose **Checkout backlog**. The current version says to pause bulk imports and add one worker after the 90-second threshold. Open the citation.
 2. Choose **Historical policy**. The same question now points to the March procedure with a 120-second threshold and two workers.
-3. With the neural app, select **Compare all** and rerun the question. Switch among the four rankings and inspect which passage each mode surfaced first.
-4. With the local LLM, choose **Missing evidence**. The 429 runbook is relevant to the incident, but it contains no escalation phone number. The reader can abstain. Open **Benchmark** to inspect where that distinction helped and where it failed.
+3. Choose **Missing evidence**. In the offline demo it asks an out-of-scope question. With the local LLM it asks for a provider's escalation phone number, a detail absent even from the relevant 429 runbook.
+4. Open **Benchmark** to compare the recorded results. With the neural app running, select **Compare all** to run the four searches live on the same question.
 
 ## Measured results
 
@@ -58,7 +67,7 @@ All modes used the same local LLM selector on 53 held-out synthetic questions (4
 | Hybrid | 84.1% | 100% | 0.904 | **43/44** | **9/9** | 6.63 ms |
 | Hybrid + rerank | **93.2%** | 100% | **0.966** | 42/44 | 8/9 | 161.20 ms |
 
-Reranking lifted Hit@1 by 9.1 percentage points over hybrid. Hybrid produced one more correct answer and abstained on all nine unsupported questions, so it is the default with the local LLM. Hybrid end-to-end p95 was 1.17 s. Across all modes, every emitted citation matched its source text and selected version, with one irrelevant citation. All model calls stayed local and incurred no provider fees.
+Reranking lifted Hit@1 by 9.1 percentage points over hybrid. Hybrid produced one more correct answer and abstained on all nine unsupported questions. I made it the default with the local LLM for this demo. Hybrid end-to-end p95 was 1.17 s. Across all modes, every emitted citation matched its source text and selected version, with one irrelevant citation. All model calls stayed local. The questions and runbooks are synthetic. The scores describe this corpus and reader.
 
 [Raw report and per-question decisions](evals/results.json) · [Protocol and failure analysis](docs/engineering.md)
 

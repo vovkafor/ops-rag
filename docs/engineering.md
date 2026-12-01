@@ -20,7 +20,7 @@ Passages and questions are serialized as data. The model sees no tools, the clie
 
 ## Evaluation and reproduction
 
-The 12 dev cases are separate from the 53 final questions. The final set contains exact matches, paraphrases, neighboring procedures, historical requests, and both unrelated and same-topic unsupported questions. All questions were authored for this synthetic corpus. The split holds out questions, so the results describe performance on this corpus.
+The 12 dev cases are separate from the 53 final questions. The final set contains exact matches, paraphrases, neighboring procedures, historical requests, and both unrelated and same-topic unsupported questions. The questions were written for this project, and the holdout uses the same synthetic corpus as the dev split. It measures performance on separate questions over known documents. There is no production corpus or independent annotation in this evaluation.
 
 The policy and acceptance thresholds live in [protocol.json](../evals/protocol.json). The check applies to hybrid + rerank. All four modes see each identical question, date and corpus. Order rotates per question. A warmup runs once per configuration. Each reported timing is from a single sequential request per case and mode, with nearest-rank p50 and p95. Search time includes active version selection and all model stages for that mode. Total adds answer selection. Timing excludes initialization, indexing, browser overhead and warmup.
 
@@ -33,7 +33,7 @@ The neural models are pinned to revisions in [neural.py](../opsrag/neural.py). T
 
 ### What changed across modes
 
-The 53-question holdout passed all six preregistered checks for hybrid + rerank. That configuration put a relevant passage first on 41 of 44 answerable questions. The same LLM selected the right answer more often with hybrid (43 of 44) and abstained on all nine unsupported questions. With the local LLM enabled, hybrid is the workbench default for this reason. The rerank gate was left in place as specified in the protocol.
+The 53-question holdout passed all six thresholds set for the recorded run for hybrid + rerank. That configuration put a relevant passage first on 41 of 44 answerable questions. The same LLM selected the right answer more often with hybrid (43 of 44) and abstained on all nine unsupported questions. With the local LLM enabled, hybrid is the workbench default for this reason. The rerank gate was left in place as specified in the protocol.
 
 - **Retrieval miss, `holdout-23`.** BM25 missed the export lease passage in its top five. Dense, hybrid and rerank surfaced it, enabling the reader to return the completion-manifest rule.
 - **Reader miss, `holdout-07`.** Dense and rerank put the correct payment timeout passage first. The LLM still abstained. Inspecting the retrieval trace identifies the reader as the stage to investigate.
@@ -43,7 +43,9 @@ The recorded run used Python 3.12.16 on macOS arm64, two CPU threads for MiniLM,
 
 ### Start a local selector
 
-Use a local chat-completions server that supports JSON mode and reports token usage. For example, run [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) with a compatible instruction-tuned GGUF, then start Ops RAG from a second terminal.
+Use a local chat-completions server that supports JSON mode and reports token usage. To reproduce the recorded answer selection, use `Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf` from the `mradermacher/Qwen2.5-VL-7B-Instruct-abliterated-GGUF` model repository. The file used for the recorded run has SHA-256 `adc8b3a0478606fc1a5dd3b61bff9756f9f66ca9affd92e91ff4135e553621c9`. Other models can run the walkthrough and may make different choices.
+
+For example, run [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) with a compatible instruction-tuned GGUF, then start Ops RAG from a second terminal.
 
 ```sh
 llama-server -m /path/to/model.gguf --host 127.0.0.1 --port 8097 \
@@ -53,7 +55,7 @@ llama-server -m /path/to/model.gguf --host 127.0.0.1 --port 8097 \
 ```sh
 python -m opsrag --llm-url http://127.0.0.1:8097/v1 serve
 python -m evals.run --llm-url http://127.0.0.1:8097/v1 \
-  --llm-build "checkpoint and server version" --enforce --output evals/results.json
+  --llm-build "checkpoint and server version" --enforce --output /tmp/ops-rag-reproduction.json
 ```
 
 You can also run `python -m evals.run --output /tmp/ops-rag-extractive.json` to measure the four retrievers with the fixed cross-encoder gate in place of the LLM. Provider and reader differences are recorded in each report. To use predownloaded neural models, set `OPSRAG_EMBEDDER_PATH` and `OPSRAG_RERANKER_PATH` to directories containing the pinned checkpoints. Only use matching model files for comparable results.

@@ -36,6 +36,7 @@ const percent = (value) => value === null ? "—" : `${(value * 100).toFixed(1)}
 async function desk() {
   const config = await getJSON("/api/config");
   $("runtime").textContent = config.reader;
+  if (!config.has_selector) $("answer-title").textContent = "Runbook match";
   const form = $("query-form");
   const mode = $("mode");
   const question = $("question");
@@ -65,7 +66,8 @@ async function desk() {
       });
       return button;
     }) : []));
-    status.textContent = run.evidence ? "Evidence found" : "Insufficient evidence";
+    const matchLabel = config.has_selector ? "Evidence found" : "Matching passage";
+    status.textContent = run.evidence ? matchLabel : "Insufficient evidence";
     status.classList.toggle("notice", !run.evidence);
     const card = node("div", undefined, "evidence");
     if (run.evidence) {
@@ -125,7 +127,12 @@ async function desk() {
   const backlog = "When checkout queue age stays high, what threshold and replica count apply?";
   const examples = {
     current: [backlog, ""], historic: [backlog, "2026-03-03"],
-    missing: ["What is the escalation phone number for provider HTTP 429?", ""],
+    missing: [
+      config.has_selector
+        ? "What is the escalation phone number for provider HTTP 429?"
+        : "Where do I request a new company laptop?",
+      "",
+    ],
   };
   for (const button of document.querySelectorAll("[data-example]")) {
     button.addEventListener("click", () => {
