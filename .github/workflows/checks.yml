@@ -39,12 +39,12 @@ jobs:
       HF_HUB_DISABLE_XET: '1'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
-      - run: pip install -r requirements.txt
-      - run: python -m evals.run --output neural-report.json
+      - run: docker build --target neural -t ops-rag-neural .
+      - run: |
+          docker run --name ops-rag-neural -e HF_HUB_DISABLE_XET \
+            -v ops-rag-models:/home/ops/.cache/huggingface ops-rag-neural \
+            python -m evals.run --output /tmp/neural-report.json
+          docker cp ops-rag-neural:/tmp/neural-report.json ./neural-report.json
       - uses: actions/upload-artifact@v4
         with:
           name: ops-rag-neural-report
