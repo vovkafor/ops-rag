@@ -1,6 +1,20 @@
 # Ops RAG
 
-During an incident, today's runbook can give the wrong answer about what should have happened last month. Ops RAG selects the runbook version for the date you ask about, then shows the exact passage it used. It also compares four ways of finding that passage.
+**English** · [Українська](README.uk.md) · [Русский](README.ru.md)
+
+**Ask what the runbook said when an incident happened. Get the exact revision and quote.**
+
+[**See the historical search example →**](docs/screens/historical.png) · [Run locally](#run-the-workbench) · [Evidence and limits](docs/engineering.md)
+
+[![Workstation showing a checkout queue answer, its runbook citation, and four retrieval modes](docs/screens/desk.png)](docs/screens/historical.png)
+
+## What to look for
+
+Ask how to handle checkout queue lag. In March, the instructions say to add **two workers** above 120 seconds. In June, they say to pause bulk imports and add **one worker** above 90 seconds. Change the incident date and see the selected revision change.
+
+## How it works
+
+Question + date → eligible runbook versions → BM25, dense, hybrid or rerank → answer with source or abstention.
 
 ```mermaid
 flowchart LR
@@ -17,16 +31,24 @@ flowchart LR
     A --> E["Verbatim citation or abstention"]
 ```
 
+## Where it helps
+
+Reconstruct an incident using the procedures in force at the time. Inspect the cited passage before acting on advice.
+
+## What I verified
+
+On **53 held-out synthetic questions**, reranking lifted Hit@1 from **84.1% to 93.2%** versus hybrid. Hybrid still answered one more question correctly and abstained on all nine unsupported questions, so it became the local LLM default.
+
+[Search benchmark](docs/screens/benchmark.png) · [Raw evaluation](evals/results.json)
+
+## Compare the source revisions
+
 **Try the example on GitHub.** What threshold and worker count apply when the oldest checkout message stays behind for five minutes?
 
 | Date of the incident | What the runbook says | Source |
 | --- | --- | --- |
 | March 3, 2026 | Over 120 seconds: add two workers. | [January revision, line 6](data/runbooks/checkout--2026-01-01.md?plain=1#L6) |
 | June 1, 2026 | Over 90 seconds: pause bulk imports and add one worker. | [June revision, line 6](data/runbooks/checkout--2026-06-01.md?plain=1#L6) |
-
-![The local LLM configuration showing a checkout policy, exact citation, and four retrieval modes](docs/screens/desk.png)
-
-[Historical view](docs/screens/historical.png) · [Measured results](#measured-results) · [CI runs](https://github.com/vovkafor/ops-rag/actions)
 
 ## Run the workbench
 
