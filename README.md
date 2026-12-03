@@ -6,6 +6,10 @@
 
 [**Interactive demo →**](https://vovkafor.github.io/routine-studio/showcase/?project=ops-rag&lang=en) · [Video walkthrough](docs/media/walkthrough.webm) · [Run locally](#run-locally)
 
+## Why I built it
+
+I wanted to answer an incident question using the instructions that applied on the day it happened. Searching the latest runbook can return a plausible answer from the wrong revision. I built the workbench to make the date and cited passage visible, then measured when ranking improvements carry through to the answer.
+
 | **84.1% → 93.2%** | **43/44** | **9/9** |
 | --- | --- | --- |
 | Hit@1 with reranking | Correct answers with hybrid | Unsupported queries declined by hybrid |
@@ -13,6 +17,10 @@
 [![Workstation showing a checkout queue answer, its runbook citation, and four retrieval modes](docs/screens/desk.png)](https://vovkafor.github.io/routine-studio/showcase/?project=ops-rag&lang=en)
 
 [Measurement evidence](docs/screens/benchmark.png)
+
+## Results at a glance
+
+![Hit@1 by search strategy](docs/portfolio-evidence.en.svg)
 
 ## What to look for
 
