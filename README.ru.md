@@ -4,9 +4,15 @@
 
 **Показывает, что инструкция требовала на дату инцидента, с точной версией и цитатой.**
 
-[**Посмотреть пример поиска по дате →**](docs/screens/historical.png) · [Локальный запуск](README.md#run-the-workbench) · [Доказательства и ограничения](docs/engineering.md)
+[**Интерактивное демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=ops-rag&lang=ru) · [Видеообзор](docs/media/walkthrough.webm) · [Локальный запуск](#локальный-запуск)
 
-[![Открыть просмотр · Ops RAG](docs/screens/desk.png)](docs/screens/historical.png)
+| **84,1% → 93,2%** | **43/44** | **9/9** |
+| --- | --- | --- |
+| Hit@1 с реранкингом | Правильные ответы в hybrid | Отказы на неподдержанных вопросах в hybrid |
+
+[![Открыть просмотр · Ops RAG](docs/screens/desk.png)](https://vovkafor.github.io/routine-studio/showcase/?project=ops-rag&lang=ru)
+
+[Данные замеров](docs/screens/benchmark.png)
 
 ## Что посмотреть в демо
 
@@ -24,12 +30,27 @@
 
 На **53 отложенных синтетических вопросах** реранкинг поднял Hit@1 с **84,1% до 93,2%** по сравнению с hybrid. Hybrid дал на один правильный ответ больше и воздержался на всех девяти вопросах без ответа, поэтому стал режимом по умолчанию для локальной LLM.
 
+## Обзор проекта
+
+[Видеообзор](docs/media/walkthrough.webm) · [Интерактивное демо](https://vovkafor.github.io/routine-studio/showcase/?project=ops-rag&lang=ru)
+
 ## Локальный запуск
 
-Откройте http://127.0.0.1:8080 после запуска.
+Python 3.11+. Откройте http://127.0.0.1:8080. Офлайн-режим запускает BM25 и показывает записанное сравнение четырёх способов поиска. Для dense и реранкинга вживую нужны Python 3.12, зависимости из requirements.txt и запуск без --offline. Локальный сервер языковой модели необязателен.
 
 ```sh
 python3 -m opsrag --offline serve
 ```
 
-[Техническое руководство на английском](README.md#run-the-workbench)
+## Воспроизведение проверок
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m evals.run --split dev --offline
+```
+
+## Как читать результаты
+
+Замер разделяет позицию в поиске, правильность ответа, отказ и точность цитаты. В записанном прогоне одна дословная цитата не отвечала на вопрос. Для оценки использованы синтетические инструкции.
+
+[Техническое руководство](docs/engineering.md)
